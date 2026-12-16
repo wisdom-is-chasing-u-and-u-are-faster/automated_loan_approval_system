@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrower Loan Application - AutoLoan Enterprise</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to primary content</a>
+
+  <!-- Shared Global Header -->
+  <header class="app-header" role="banner">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo" aria-hidden="true">AL</div>
+        <div>
+          <span class="brand-title">AutoLoan Enterprise</span>
+          <span class="brand-badge" style="margin-left: 8px;">Decisioning v4.2</span>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Main Navigation">
+        <a href="underwriter-queue.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>
+          Underwriter Queue
+        </a>
+        <a href="review-dossier.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Credit Dossier
+        </a>
+        <a href="operations-analytics.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Operations Analytics
+        </a>
+        <a href="borrower-application.html" class="nav-link active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Borrower Portal
+        </a>
+        <a href="status-tracker.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Live Status
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-profile-badge">
+          <div class="user-avatar" aria-hidden="true">MS</div>
+          <div>
+            <div style="font-weight: 700; color: #ffffff;">Marcus Sterling</div>
+            <div style="color: #94a3b8; font-size: 11px;">Borrower Account</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Borrower Multi-Step Application (Borrower Application Journey) -->
+  <main id="main-content" class="app-main" role="main">
+    <section aria-labelledby="borrower-app-heading">
+      <div class="page-hero" style="max-width: 800px; margin: 0 auto var(--space-6) auto; text-align: center; display: block;">
+        <h1 id="borrower-app-heading">Apply for an Enterprise Term Loan</h1>
+        <p>Instant decisioning powered by our automated credit evaluation engine. Transparent terms, no hidden fees.</p>
+      </div>
+
+      <div class="card" style="max-width: 800px; margin: 0 auto; box-shadow: var(--shadow-md);">
+        <!-- Stepper Navigation (Borrower Application Journey) -->
+        <nav class="stepper-nav" aria-label="Application Progress Steps">
+          <div class="step-item completed">
+            <div class="step-circle">1</div>
+            <span class="step-label">Personal Info</span>
+          </div>
+          <div class="step-item completed">
+            <div class="step-circle">2</div>
+            <span class="step-label">Employment</span>
+          </div>
+          <div class="step-item active">
+            <div class="step-circle">3</div>
+            <span class="step-label">Loan Terms</span>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">4</div>
+            <span class="step-label">Doc Upload</span>
+          </div>
+        </nav>
+
+        <!-- Form Body -->
+        <form id="jtc-form-1" action="status-tracker.html" method="get">
+          <div>
+            <h2 style="font-size: var(--font-size-base); font-weight: 700; margin-bottom: var(--space-4); color: var(--color-primary);">Step 3 of 4: Requested Loan Terms & Purpose</h2>
+            
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label for="requested-amount" class="form-label">Requested Loan Amount ($)</label>
+                <div class="input-with-icon">
+                  <span class="input-icon" aria-hidden="true">$</span>
+                  <input type="number" id="requested-amount" class="form-control" value="42500" min="5000" max="100000" step="500" oninput="calculateEstimatedPayment()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="loan-term-months" class="form-label">Repayment Term</label>
+                <select id="loan-term-months" class="form-select" onchange="calculateEstimatedPayment()">
+                  <option value="24">24 Months (2.0 Years)</option>
+                  <option value="36">36 Months (3.0 Years)</option>
+                  <option value="48" selected>48 Months (4.0 Years)</option>
+                  <option value="60">60 Months (5.0 Years)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="loan-purpose" class="form-label">Primary Loan Purpose</label>
+              <select id="loan-purpose" class="form-select">
+                <option value="debt_consolidation" selected>Debt Consolidation & Credit Refinancing</option>
+                <option value="home_renovation">Major Home Improvement</option>
+                <option value="business_expansion">Small Business Working Capital</option>
+                <option value="green_energy">Residential Solar & Clean Energy</option>
+              </select>
+            </div>
+
+            <!-- Estimated Payment Banner -->
+            <div style="background: var(--color-surface-muted); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: var(--space-6); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Estimated Monthly Payment</div>
+                <div style="font-size: var(--font-size-2xl); font-weight: 800; color: var(--color-accent);" id="calc-monthly-payment">$1,026.42 / mo</div>
+              </div>
+              <div style="text-align: right; font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                <div>Estimated APR: <strong>7.45% Fixed</strong></div>
+                <div>Origination Fee: <strong>$0.00 (Zero Fee)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Panel 4: Document Upload Preview -->
+          <div style="margin-top: var(--space-4);">
+            <h2 style="font-size: var(--font-size-base); font-weight: 700; margin-bottom: var(--space-2); color: var(--color-primary);">Step 4 of 4: Identity & Income Document Upload</h2>
+            <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: var(--space-4);">Securely upload government-issued photo ID and most recent W-2 or bank statements for instant OCR processing.</p>
+
+            <div style="border: 2px dashed var(--color-border-strong); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; background: var(--color-surface-subtle); margin-bottom: var(--space-6);" role="region" aria-label="Drag and drop file upload area">
+              <div style="font-size: var(--font-size-2xl); margin-bottom: var(--space-2);">📁</div>
+              <div style="font-weight: 600; font-size: var(--font-size-sm); color: var(--color-primary);">Drag and drop tax forms or photo ID here</div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); margin-top: 4px;">Supported file formats: PDF, PNG, JPEG up to 25MB</div>
+              <button type="button" class="btn btn-secondary btn-sm" style="margin-top: var(--space-3);" onclick="document.getElementById('file-upload-input').click()">Browse Local Files</button>
+              <input type="file" id="file-upload-input" style="display: none;" onchange="alert('File selected for OCR verification.')">
+            </div>
+
+            <div class="doc-card">
+              <div class="doc-info">
+                <div class="doc-icon">✓</div>
+                <div>
+                  <div style="font-weight: 700; font-size: var(--font-size-sm);">W2_Tax_Year_2023.pdf (2.4 MB)</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-success);">Ready for Automated OCR Verification</div>
+                </div>
+              </div>
+              <span class="badge badge-approved">Uploaded</span>
+            </div>
+          </div>
+
+          <!-- Form Navigation Actions -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+            <a href="underwriter-queue.html" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary" style="padding-left: var(--space-6); padding-right: var(--space-6);">
+              Submit Loan Application &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Global Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-container">
+      <div>
+        <strong>AutoLoan Enterprise Decisioning Platform</strong> &copy; 2024. All rights reserved.
+        <div style="margin-top: 2px;">Licensed under Federal Credit Operations System guidelines.</div>
+      </div>
+      <div class="footer-compliance">
+        <span>WCAG 2.1 AA Compliant</span>
+        <span>Equal Housing Lender</span>
+        <span>SOC 2 Type II Certified</span>
+        <span>OFAC / Reg B Audited</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function calculateEstimatedPayment() {
+      const amount = parseFloat(document.getElementById('requested-amount').value) || 42500;
+      const termMonths = parseInt(document.getElementById('loan-term-months').value) || 48;
+      const annualRate = 0.0745;
+      const monthlyRate = annualRate / 12;
+
+      const monthlyPayment = (amount * monthlyRate * Math.pow(1 + monthlyRate, termMonths)) / (Math.pow(1 + monthlyRate, termMonths) - 1);
+      document.getElementById('calc-monthly-payment').textContent = `$${monthlyPayment.toFixed(2)} / mo`;
+    }
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

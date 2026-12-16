@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Loan Status Tracker - AutoLoan Enterprise</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to primary content</a>
+
+  <!-- Shared Global Header -->
+  <header class="app-header" role="banner">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo" aria-hidden="true">AL</div>
+        <div>
+          <span class="brand-title">AutoLoan Enterprise</span>
+          <span class="brand-badge" style="margin-left: 8px;">Decisioning v4.2</span>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Main Navigation">
+        <a href="underwriter-queue.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>
+          Underwriter Queue
+        </a>
+        <a href="review-dossier.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Credit Dossier
+        </a>
+        <a href="operations-analytics.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Operations Analytics
+        </a>
+        <a href="borrower-application.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Borrower Portal
+        </a>
+        <a href="status-tracker.html" class="nav-link active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Live Status
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-profile-badge">
+          <div class="user-avatar" aria-hidden="true">MS</div>
+          <div>
+            <div style="font-weight: 700; color: #ffffff;">Marcus Sterling</div>
+            <div style="color: #94a3b8; font-size: 11px;">Borrower Account</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Borrower Status Tracker (Real-Time Status Milestones) -->
+  <main id="main-content" class="app-main" role="main">
+    <section aria-labelledby="tracker-heading">
+      <div class="page-hero" style="max-width: 860px; margin: 0 auto var(--space-6) auto;">
+        <div class="hero-titles">
+          <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+            <span class="badge badge-review">Application In Flight</span>
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Ref: #APP-2024-8841</span>
+          </div>
+          <h1 id="tracker-heading">Real-Time Loan Status Tracker</h1>
+          <p>Live automated milestone tracker for Marcus Sterling ($42,500.00 / 48 Months Term).</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">Print Summary</button>
+        </div>
+      </div>
+
+      <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6);">
+        <!-- Active Milestone Tracker Timeline (Real-Time Status Milestones) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Decision Pipeline Milestones</h2>
+            <span style="font-size: var(--font-size-xs); color: var(--color-success); font-weight: 600;">Last Updated: Just Now</span>
+          </div>
+
+          <div class="timeline" role="list">
+            <!-- Milestone 1: Submitted -->
+            <div class="timeline-item completed" role="listitem">
+              <div class="timeline-marker">✓</div>
+              <div class="timeline-content">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-primary);">1. Application Received & Ingested</h3>
+                  <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Oct 24, 09:12 AM</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  All borrower details and submitted identity documents received securely into our encrypted portal.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 2: Automated Screening -->
+            <div class="timeline-item completed" role="listitem">
+              <div class="timeline-marker">✓</div>
+              <div class="timeline-content">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-primary);">2. Automated Credit & Document Screening</h3>
+                  <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Oct 24, 09:14 AM</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  Identity verified through OFAC/KYC clearinghouse. OCR parsing extracted gross annual earnings of $124,000 from W-2 form.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 3: Underwriting Review -->
+            <div class="timeline-item current" role="listitem">
+              <div class="timeline-marker">3</div>
+              <div class="timeline-content" style="border-left: 4px solid var(--color-accent);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-accent);">3. Senior Underwriting Desk Review (Current Phase)</h3>
+                  <span class="badge badge-review">In Progress</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  Our underwriter is reviewing secondary liquid asset reserves. Expected turnaround time is less than 30 minutes.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 4: Final Decision -->
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-marker">4</div>
+              <div class="timeline-content" style="opacity: 0.7;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-muted);">4. Final Decision & Electronic Signing</h3>
+                  <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Pending Step 3</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  Upon approval, your formal loan agreement will be generated for instant DocuSign electronic signature.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Condition Checklist Card (Real-Time Status Milestones) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Pre-Funding Condition Checklist</h2>
+            <span class="badge badge-approved">2 of 3 Cleared</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <span style="color: var(--color-success); font-weight: 800;">✓</span>
+                <div>
+                  <div style="font-size: var(--font-size-sm); font-weight: 600;">Government Identity Verification (REAL ID)</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Cleared via LexisNexis Biometric matching</div>
+                </div>
+              </div>
+              <span class="badge badge-approved">Cleared</span>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <span style="color: var(--color-success); font-weight: 800;">✓</span>
+                <div>
+                  <div style="font-size: var(--font-size-sm); font-weight: 600;">Proof of Stable Income & Active Employment</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Cleared via electronic payroll verification</div>
+                </div>
+              </div>
+              <span class="badge badge-approved">Cleared</span>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-md);">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <span style="color: var(--color-warning); font-weight: 800;">◷</span>
+                <div>
+                  <div style="font-size: var(--font-size-sm); font-weight: 600; color: #92400e;">Final Underwriter Desk Concurrence</div>
+                  <div style="font-size: var(--font-size-xs); color: #b45309;">Underwriter Sarah Jenkins reviewing debt service ratio</div>
+                </div>
+              </div>
+              <span class="badge badge-review">Pending Desk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Global Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-container">
+      <div>
+        <strong>AutoLoan Enterprise Decisioning Platform</strong> &copy; 2024. All rights reserved.
+        <div style="margin-top: 2px;">Licensed under Federal Credit Operations System guidelines.</div>
+      </div>
+      <div class="footer-compliance">
+        <span>WCAG 2.1 AA Compliant</span>
+        <span>Equal Housing Lender</span>
+        <span>SOC 2 Type II Certified</span>
+        <span>OFAC / Reg B Audited</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

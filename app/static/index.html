@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatic Loan Approval System - Enterprise Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <style>
+    /* In-page Screen Switching Rules for Single Preview */
+    .app-screen {
+      display: none;
+    }
+    .app-screen.active-screen {
+      display: block;
+    }
+    .screen-indicator-banner {
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: var(--font-size-xs);
+      padding: var(--space-2) var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+    .screen-indicator-banner strong {
+      color: #f1f5f9;
+    }
+    .quick-pill-nav {
+      display: flex;
+      gap: var(--space-2);
+      align-items: center;
+    }
+    .quick-pill-nav a {
+      color: #38bdf8;
+      font-size: var(--font-size-xs);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+    .quick-pill-nav a:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+    .chart-bar-container {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-3);
+      height: 160px;
+      padding-top: var(--space-4);
+      border-bottom: 2px solid var(--color-border);
+    }
+    .chart-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: var(--space-1);
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 48px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      transition: height 0.3s ease;
+    }
+    .chart-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-subtle);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to primary content</a>
+
+  <!-- Dev & Reviewer Navigation Banner -->
+  <div class="screen-indicator-banner" aria-label="Interactive Preview Controls">
+    <div>
+      <span>Preview Mode: <strong>Enterprise Fintech Decisioning Platform</strong></span>
+    </div>
+    <div class="quick-pill-nav" role="navigation" aria-label="Quick Screen Switcher">
+      <span>Jump to screen:</span>
+      <a href="#underwriter-queue" onclick="switchScreen('underwriter-queue')">Queue</a>
+      <a href="#review-dossier" onclick="switchScreen('review-dossier')">Review Dossier</a>
+      <a href="#operations-analytics" onclick="switchScreen('operations-analytics')">Operations Analytics</a>
+      <a href="#borrower-application" onclick="switchScreen('borrower-application')">Borrower App</a>
+      <a href="#status-tracker" onclick="switchScreen('status-tracker')">Status Tracker</a>
+    </div>
+  </div>
+
+  <!-- Shared Global Header -->
+  <header class="app-header" role="banner">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo" aria-hidden="true">AL</div>
+        <div>
+          <span class="brand-title">AutoLoan Enterprise</span>
+          <span class="brand-badge" style="margin-left: 8px;">Decisioning v4.2</span>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Main Navigation">
+        <a href="#underwriter-queue" id="nav-underwriter-queue" class="nav-link active" onclick="switchScreen('underwriter-queue'); return false;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>
+          Underwriter Queue
+        </a>
+        <a href="#review-dossier" id="nav-review-dossier" class="nav-link" onclick="switchScreen('review-dossier'); return false;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Credit Dossier
+        </a>
+        <a href="#operations-analytics" id="nav-operations-analytics" class="nav-link" onclick="switchScreen('operations-analytics'); return false;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Operations Analytics
+        </a>
+        <a href="#borrower-application" id="nav-borrower-application" class="nav-link" onclick="switchScreen('borrower-application'); return false;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Borrower Portal
+        </a>
+        <a href="#status-tracker" id="nav-status-tracker" class="nav-link" onclick="switchScreen('status-tracker'); return false;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Live Status
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-profile-badge">
+          <div class="user-avatar" aria-hidden="true">SJ</div>
+          <div>
+            <div style="font-weight: 700; color: #ffffff;">Sarah Jenkins, Senior UW</div>
+            <div style="color: #94a3b8; font-size: 11px;">Operations Desk A</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container with All Screen Sections -->
+  <main id="main-content" class="app-main" role="main">
+
+    <!-- SCREEN 1: UNDERWRITER APPLICATION QUEUE & DASHBOARD (Underwriter Queue & Operations) -->
+    <section id="underwriter-queue" class="app-screen active-screen" aria-labelledby="queue-heading">
+      <div class="page-hero">
+        <div class="hero-titles">
+          <h1 id="queue-heading">Underwriting Operations Queue</h1>
+          <p>Real-time application intake, automated risk triage, and manual underwriting pipeline.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary btn-sm" onclick="exportQueueReport()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="refreshQueueData()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            Refresh Queue
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Pipeline KPI Cards -->
+      <div class="grid-cols-4" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+          <span class="stat-label">Total in Queue</span>
+          <span class="stat-value">128</span>
+          <span class="stat-trend trend-up">↑ 14 new past hour</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Awaiting Underwriter Review</span>
+          <span class="stat-value" style="color: var(--color-warning);">24</span>
+          <span class="stat-trend">Median SLA: 42 mins</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Auto-Approved Today</span>
+          <span class="stat-value" style="color: var(--color-success);">86</span>
+          <span class="stat-trend trend-up">67.2% STP Rate</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending Additional Docs</span>
+          <span class="stat-value" style="color: var(--color-accent);">18</span>
+          <span class="stat-trend">Borrower action required</span>
+        </div>
+      </div>
+
+      <!-- Filters & Controls Bar (Underwriter Queue & Operations) -->
+      <div class="card" style="margin-bottom: var(--space-6);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
+          <!-- Status Tabs -->
+          <div class="tab-pills" role="tablist" aria-label="Queue Status Filter">
+            <button class="tab-pill active" role="tab" aria-selected="true" onclick="filterByStatus('all', this)">All (128)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Under Review', this)">Under Review (24)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Auto-Approved', this)">Auto-Approved (86)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Pending Documents', this)">Pending Docs (18)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Rejected', this)">Rejected (12)</button>
+          </div>
+
+          <!-- Search & Select Filter Controls -->
+          <div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap;">
+            <div class="input-with-icon" style="width: 240px;">
+              <span class="input-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="queue-search-input" class="form-control" placeholder="Search applicant, ID, SSN..." onkeyup="filterQueueTable()">
+            </div>
+
+            <select id="queue-tier-filter" class="form-select" onchange="filterQueueTable()" aria-label="Filter by Risk Tier">
+              <option value="">All Risk Tiers</option>
+              <option value="Tier A">Tier A (Low Risk)</option>
+              <option value="Tier B">Tier B (Medium Risk)</option>
+              <option value="Tier C">Tier C (Elevated)</option>
+              <option value="Tier D">Tier D (High Risk)</option>
+            </select>
+
+            <select id="queue-sort-filter" class="form-select" onchange="sortQueueTable()" aria-label="Sort Order">
+              <option value="date-desc">Newest Submission</option>
+              <option value="amount-desc">Loan Amount (High to Low)</option>
+              <option value="dti-desc">DTI Ratio (High to Low)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Queue Data Table (Underwriter Queue & Operations) -->
+      <div class="table-responsive">
+        <table class="data-table" id="applications-table">
+          <thead>
+            <tr>
+              <th scope="col">Application ID</th>
+              <th scope="col">Applicant Name</th>
+              <th scope="col">Loan Amount</th>
+              <th scope="col">Loan Purpose</th>
+              <th scope="col">Credit Score</th>
+              <th scope="col">DTI</th>
+              <th scope="col">Risk Tier</th>
+              <th scope="col">Status</th>
+              <th scope="col">Submission Date</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="queue-table-body">
+            <tr data-status="Under Review" data-tier="Tier B">
+              <td><strong>APP-2024-8841</strong></td>
+              <td>Marcus Sterling</td>
+              <td>$42,500</td>
+              <td>Debt Consolidation</td>
+              <td>718 (Equifax)</td>
+              <td>38.2%</td>
+              <td><span class="tier-badge tier-b">Tier B</span></td>
+              <td><span class="badge badge-review">Under Review</span></td>
+              <td>Oct 24, 2024 09:14 AM</td>
+              <td>
+                <button class="btn btn-primary btn-sm" onclick="openDossierScreen('APP-2024-8841', 'Marcus Sterling', '$42,500', 718, '38.2%')">
+                  Review File
+                </button>
+              </td>
+            </tr>
+            <tr data-status="Auto-Approved" data-tier="Tier A">
+              <td><strong>APP-2024-8840</strong></td>
+              <td>Elena Rostova</td>
+              <td>$28,000</td>
+              <td>Home Improvement</td>
+              <td>784 (Experian)</td>
+              <td>21.4%</td>
+              <td><span class="tier-badge tier-a">Tier A</span></td>
+              <td><span class="badge badge-approved">Auto-Approved</span></td>
+              <td>Oct 24, 2024 08:45 AM</td>
+              <td>
+                <button class="btn btn-secondary btn-sm" onclick="openDossierScreen('APP-2024-8840', 'Elena Rostova', '$28,000', 784, '21.4%')">
+                  Inspect
+                </button>
+              </td>
+            </tr>
+            <tr data-status="Pending Documents" data-tier="Tier C">
+              <td><strong>APP-2024-8839</strong></td>
+              <td>David Vance</td>
+              <td>$55,000</td>
+              <td>Commercial Vehicle</td>
+              <td>662 (TransUnion)</td>
+              <td>41.8%</td>
+              <td><span class="tier-badge tier-c">Tier C</span></td>
+              <td><span class="badge badge-docs">Pending Documents</span></td>
+              <td>Oct 24, 2024 08:12 AM</td>
+              <td>
+                <button class="btn btn-secondary btn-sm" onclick="openDossierScreen('APP-2024-8839', 'David Vance', '$55,000', 662, '41.8%')">
+                  Request Docs
+                </button>
+              </td>
+            </tr>
+            <tr data-status="Under Review" data-tier="Tier B">
+              <td><strong>APP-2024-8838</strong></td>
+              <td>Amina Al-Mansoor</td>
+              <td>$35,000</td>
+              <td>Solar Installation</td>
+              <td>724 (Equifax)</td>
+              <td>34.1%</td>
+              <td><span class="tier-badge tier-b">Tier B</span></td>
+              <td><span class="badge badge-review">Under Review</span></td>
+              <td>Oct 24, 2024 07:55 AM</td>
+              <td>
+                <button class="btn btn-primary btn-sm" onclick="openDossierScreen('APP-2024-8838', 'Amina Al-Mansoor', '$35,000', 724, '34.1%')">
+                  Review File
+                </button>
+              </td>
+            </tr>
+            <tr data-status="Rejected" data-tier="Tier D">
+              <td><strong>APP-2024-8837</strong></td>
+              <td>Jason K. Miller</td>
+              <td>$60,000</td>
+              <td>Personal Loan</td>
+              <td>540 (Experian)</td>
+              <td>52.7%</td>
+              <td><span class="tier-badge tier-d">Tier D</span></td>
+              <td><span class="badge badge-rejected">Rejected</span></td>
+              <td>Oct 24, 2024 07:20 AM</td>
+              <td>
+                <button class="btn btn-secondary btn-sm" onclick="openDossierScreen('APP-2024-8837', 'Jason K. Miller', '$60,000', 540, '52.7%')">
+                  View Audit
+                </button>
+              </td>
+            </tr>
+            <tr data-status="Auto-Approved" data-tier="Tier A">
+              <td><strong>APP-2024-8836</strong></td>
+              <td>Priya Sharma</td>
+              <td>$18,500</td>
+              <td>Tuition & Certification</td>
+              <td>802 (TransUnion)</td>
+              <td>16.8%</td>
+              <td><span class="tier-badge tier-a">Tier A</span></td>
+              <td><span class="badge badge-approved">Auto-Approved</span></td>
+              <td>Oct 24, 2024 06:40 AM</td>
+              <td>
+                <button class="btn btn-secondary btn-sm" onclick="openDossierScreen('APP-2024-8836', 'Priya Sharma', '$18,500', 802, '16.8%')">
+                  Inspect
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: APPLICATION REVIEW & CREDIT RISK DOSSIER (Credit Risk Review & Decisioning System) -->
+    <section id="review-dossier" class="app-screen" aria-labelledby="dossier-heading">
+      <div class="page-hero">
+        <div class="hero-titles">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-1);">
+            <a href="#underwriter-queue" class="btn btn-secondary btn-sm" onclick="switchScreen('underwriter-queue'); return false;">← Back to Queue</a>
+            <span class="badge badge-review" id="dossier-status-badge">Under Review</span>
+            <span class="tier-badge tier-b" id="dossier-tier-badge">Tier B Moderate Risk</span>
+          </div>
+          <h1 id="dossier-heading">Credit Risk Dossier: <span id="dossier-applicant-name">Marcus Sterling</span></h1>
+          <p>Application ID: <strong id="dossier-app-id">APP-2024-8841</strong> | Submitted: Oct 24, 2024 09:14 AM | Requested: <strong id="dossier-loan-amount">$42,500.00</strong></p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-outline-danger" onclick="openDecisionModal('Reject')">
+            Reject Application
+          </button>
+          <button class="btn btn-secondary" onclick="openDecisionModal('Request Docs')">
+            Request Additional Docs
+          </button>
+          <button class="btn btn-success" onclick="openDecisionModal('Approve')">
+            ✓ Final Approve & Fund
+          </button>
+        </div>
+      </div>
+
+      <!-- Applicant Quick Overview Cards -->
+      <div class="grid-cols-4" style="margin-bottom: var(--space-6);">
+        <div class="card">
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); text-transform: uppercase;">Gross Annual Income</div>
+          <div style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-primary); margin-top: 4px;">$124,000</div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-success);">Verified via IRS W-2 OCR</div>
+        </div>
+        <div class="card">
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); text-transform: uppercase;">Debt-to-Income (DTI)</div>
+          <div style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-warning); margin-top: 4px;" id="dossier-dti">38.2%</div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Threshold: &le; 43.0% Max</div>
+        </div>
+        <div class="card">
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); text-transform: uppercase;">Bureau Credit Score</div>
+          <div style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-accent); margin-top: 4px;" id="dossier-score">718 FICO 9</div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Equifax Tri-Merge Core</div>
+        </div>
+        <div class="card">
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); text-transform: uppercase;">Requested Term</div>
+          <div style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-primary); margin-top: 4px;">48 Months</div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Interest Rate: 7.45% APR</div>
+        </div>
+      </div>
+
+      <!-- Dossier Layout: 2 Columns (Credit Risk Dossier & Scoring) -->
+      <div class="grid-cols-2" style="gap: var(--space-6);">
+        <!-- Column A: Credit Bureau Score Breakdown & Decision Logs -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+          <!-- Credit Bureau Breakdown -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Credit Bureau Scoring Breakdown</h2>
+              <span class="badge badge-approved">Priced Tier B</span>
+            </div>
+            <div class="score-card" style="margin-bottom: var(--space-4);">
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Weighted Tri-Merge FICO Score</div>
+              <div class="score-display">718</div>
+              <div class="score-scale">
+                <div class="scale-segment scale-poor" title="300-579 Poor"></div>
+                <div class="scale-segment scale-fair" title="580-669 Fair"></div>
+                <div class="scale-segment scale-good" title="670-739 Good"></div>
+                <div class="scale-segment scale-excellent" title="740-850 Excellent"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-subtle);">
+                <span>300 (Poor)</span>
+                <span>670 (Good Threshold)</span>
+                <span>850 (Exceptional)</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); font-size: var(--font-size-sm);">
+              <div style="padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+                <div style="color: var(--color-text-subtle); font-size: 11px;">Payment History</div>
+                <div style="font-weight: 700; color: var(--color-success);">99.2% On-Time (36 Mo)</div>
+              </div>
+              <div style="padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+                <div style="color: var(--color-text-subtle); font-size: 11px;">Revolving Utilization</div>
+                <div style="font-weight: 700; color: var(--color-warning);">28.4% ($14,200 / $50,000)</div>
+              </div>
+              <div style="padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+                <div style="color: var(--color-text-subtle); font-size: 11px;">Derogatory Marks</div>
+                <div style="font-weight: 700; color: var(--color-success);">0 Public Records / Bankruptcies</div>
+              </div>
+              <div style="padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+                <div style="color: var(--color-text-subtle); font-size: 11px;">Hard Credit Inquiries</div>
+                <div style="font-weight: 700; color: var(--color-text-main);">1 Inquiry (past 12 months)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Automated Rule Decision Engine Logs (Credit Risk Dossier & Scoring) -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Automated Rule Engine Logs</h2>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Rule Engine v4.2</span>
+            </div>
+            
+            <div class="rule-log-item pass">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: var(--font-size-sm);">
+                <span>RULE-KYC-001: Identity Verification & OFAC</span>
+                <span style="color: var(--color-success);">PASSED (Score 98/100)</span>
+              </div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 2px;">
+                LexisNexis InstantID verified SSN, address match, and zero active sanctions matches.
+              </div>
+            </div>
+
+            <div class="rule-log-item pass">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: var(--font-size-sm);">
+                <span>RULE-CREDIT-004: Minimum FICO Cutoff</span>
+                <span style="color: var(--color-success);">PASSED (Score: 718 &ge; 640)</span>
+              </div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 2px;">
+                Tri-merge median credit bureau score exceeds tier baseline.
+              </div>
+            </div>
+
+            <div class="rule-log-item warn">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: var(--font-size-sm);">
+                <span>RULE-DTI-002: Maximum Debt-to-Income Soft Cap</span>
+                <span style="color: var(--color-warning);">FLAGGED FOR MANUAL REVIEW</span>
+              </div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 2px;">
+                Calculated DTI is 38.2% (Soft threshold: 36.0%, Hard cap: 43.0%). Requires underwriter sign-off on secondary income sources.
+              </div>
+            </div>
+
+            <div class="rule-log-item pass">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: var(--font-size-sm);">
+                <span>RULE-EMP-007: Continuous Employment Tenure</span>
+                <span style="color: var(--color-success);">PASSED (4.5 Years Active)</span>
+              </div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 2px;">
+                Verified employer: MedTech Innovations LLC (Senior Systems Architect).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column B: Document Viewer & Verified Financial Assets -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+          <!-- Verified Documents Viewer -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Verified Financial Documents</h2>
+              <span class="badge badge-approved">OCR Extracted</span>
+            </div>
+
+            <div class="doc-card">
+              <div class="doc-info">
+                <div class="doc-icon" aria-hidden="true">📄</div>
+                <div>
+                  <div style="font-weight: 700; font-size: var(--font-size-sm);">W2_Tax_Year_2023_Sterling.pdf</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Verified Gross Wages: $124,180.00 | Confidence: 99.4%</div>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="previewDocument('W2_Tax_Year_2023_Sterling.pdf')">View Doc</button>
+            </div>
+
+            <div class="doc-card">
+              <div class="doc-info">
+                <div class="doc-icon" aria-hidden="true">🏦</div>
+                <div>
+                  <div style="font-weight: 700; font-size: var(--font-size-sm);">Bank_Statements_Last_90Days.pdf</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Average Daily Balance: $14,820.00 | Direct Deposit Detected</div>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="previewDocument('Bank_Statements_Last_90Days.pdf')">View Doc</button>
+            </div>
+
+            <div class="doc-card">
+              <div class="doc-info">
+                <div class="doc-icon" aria-hidden="true">🪪</div>
+                <div>
+                  <div style="font-weight: 700; font-size: var(--font-size-sm);">Driver_License_State_CA.pdf</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Facial Match: 98.7% | Expiry: May 2028</div>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="previewDocument('Driver_License_State_CA.pdf')">View Doc</button>
+            </div>
+          </div>
+
+          <!-- Underwriter Historical Audit Notes (Decisioning & Audit Trail) -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Audit Log & Decision Notes</h2>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Immutable Audit Trail</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: var(--space-3);" id="audit-trail-list">
+              <div style="padding: var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md); font-size: var(--font-size-sm);">
+                <div style="display: flex; justify-content: space-between; font-weight: 600;">
+                  <span>System Engine [Auto-Triage]</span>
+                  <span style="color: var(--color-text-subtle); font-size: 11px;">Oct 24, 09:14 AM</span>
+                </div>
+                <p style="color: var(--color-text-muted); font-size: var(--font-size-xs); margin-top: 4px;">
+                  Application flagged for human underwriter review due to DTI (38.2%) crossing soft rule cap of 36.0%. Assigned to Desk A.
+                </p>
+              </div>
+
+              <div style="padding: var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md); font-size: var(--font-size-sm);">
+                <div style="display: flex; justify-content: space-between; font-weight: 600;">
+                  <span>Sarah Jenkins (Underwriter)</span>
+                  <span style="color: var(--color-text-subtle); font-size: 11px;">Oct 24, 10:02 AM</span>
+                </div>
+                <p style="color: var(--color-text-muted); font-size: var(--font-size-xs); margin-top: 4px;">
+                  Verified 90-day bank deposit stability. Income reliability verified with employer payroll department.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: OPERATIONS & RISK ANALYTICS DASHBOARD (Operations & Risk Analytics) -->
+    <section id="operations-analytics" class="app-screen" aria-labelledby="analytics-heading">
+      <div class="page-hero">
+        <div class="hero-titles">
+          <h1 id="analytics-heading">Operations & Risk Analytics</h1>
+          <p>Portfolio auto-approval velocity, straight-through processing rates, and risk grade distribution.</p>
+        </div>
+        <div class="hero-actions">
+          <select class="form-select" aria-label="Select Date Range">
+            <option>Today (Real-time)</option>
+            <option>Last 7 Days</option>
+            <option>Current Month (MTD)</option>
+            <option>Quarter-to-Date (Q3)</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="exportAnalyticsReport()">Export Performance Deck</button>
+        </div>
+      </div>
+
+      <!-- KPI Executive Metrics Cards (Operations & Risk Analytics) -->
+      <div class="grid-cols-4" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+          <span class="stat-label">Auto-Approval Rate (STP)</span>
+          <span class="stat-value" style="color: var(--color-success);">68.4%</span>
+          <span class="stat-trend trend-up">↑ +3.2% vs previous week</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Average Decision Time</span>
+          <span class="stat-value">18.2 <span style="font-size: var(--font-size-sm); font-weight: 500;">min</span></span>
+          <span class="stat-trend trend-up">↓ 4.6 min faster</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Manual Review Backlog</span>
+          <span class="stat-value" style="color: var(--color-warning);">24 <span style="font-size: var(--font-size-sm); font-weight: 500;">files</span></span>
+          <span class="stat-trend">Zero SLA breaches</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Portfolio Default Forecast</span>
+          <span class="stat-value" style="color: var(--color-primary);">1.12%</span>
+          <span class="stat-trend trend-up">Well below 2.0% target</span>
+        </div>
+      </div>
+
+      <!-- Analytics Charts & Distribution Panels -->
+      <div class="grid-cols-2" style="gap: var(--space-6); margin-bottom: var(--space-6);">
+        <!-- Throughput Velocity Chart -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Hourly Decision Throughput</h2>
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Today (08:00 - 16:00)</span>
+          </div>
+          <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: var(--space-2);">Volume of loans evaluated by automatic engine vs underwriter manual desk.</p>
+          
+          <div class="chart-bar-container" aria-label="Hourly decision throughput bar chart">
+            <div class="chart-col">
+              <div class="chart-bar" style="height: 35%; background: var(--color-accent);" title="08:00 - 18 Decisions"></div>
+              <span class="chart-label">08:00</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height: 65%; background: var(--color-accent);" title="10:00 - 34 Decisions"></div>
+              <span class="chart-label">10:00</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height: 90%; background: var(--color-accent-emerald);" title="12:00 - 48 Decisions"></div>
+              <span class="chart-label">12:00</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height: 80%; background: var(--color-accent);" title="14:00 - 42 Decisions"></div>
+              <span class="chart-label">14:00</span>
+            </div>
+            <div class="chart-col">
+              <div class="chart-bar" style="height: 50%; background: var(--color-accent);" title="16:00 - 26 Decisions"></div>
+              <span class="chart-label">16:00</span>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; gap: var(--space-6); margin-top: var(--space-4); font-size: var(--font-size-xs);">
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <span style="width: 10px; height: 10px; background: var(--color-accent); border-radius: 2px;"></span> Auto-Approved
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <span style="width: 10px; height: 10px; background: var(--color-accent-emerald); border-radius: 2px;"></span> Peak Volume Window
+            </span>
+          </div>
+        </div>
+
+        <!-- Risk Grade Distribution (Operations & Risk Analytics) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Risk Grade Distribution Breakdown</h2>
+            <span class="badge badge-approved">Optimal Portfolio</span>
+          </div>
+          <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: var(--space-4);">Distribution of active applications across approved credit risk tiers.</p>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">
+                <span>Tier A (Prime / FICO &ge; 740, DTI &lt; 28%)</span>
+                <span>48% (144 apps)</span>
+              </div>
+              <div style="height: 10px; background: var(--color-surface-muted); border-radius: var(--radius-full); overflow: hidden;">
+                <div style="width: 48%; height: 100%; background: var(--color-success); border-radius: var(--radius-full);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">
+                <span>Tier B (Near-Prime / FICO 680-739, DTI 28-38%)</span>
+                <span>32% (96 apps)</span>
+              </div>
+              <div style="height: 10px; background: var(--color-surface-muted); border-radius: var(--radius-full); overflow: hidden;">
+                <div style="width: 32%; height: 100%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">
+                <span>Tier C (Elevated Risk / FICO 640-679, DTI 39-43%)</span>
+                <span>14% (42 apps)</span>
+              </div>
+              <div style="height: 10px; background: var(--color-surface-muted); border-radius: var(--radius-full); overflow: hidden;">
+                <div style="width: 14%; height: 100%; background: var(--color-warning); border-radius: var(--radius-full);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">
+                <span>Tier D (High Risk / FICO &lt; 640 or DTI &gt; 43%)</span>
+                <span>6% (18 apps)</span>
+              </div>
+              <div style="height: 10px; background: var(--color-surface-muted); border-radius: var(--radius-full); overflow: hidden;">
+                <div style="width: 6%; height: 100%; background: var(--color-danger); border-radius: var(--radius-full);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: BORROWER MULTI-STEP LOAN APPLICATION (Borrower Application Journey) -->
+    <section id="borrower-application" class="app-screen" aria-labelledby="borrower-app-heading">
+      <div class="page-hero" style="max-width: 800px; margin: 0 auto var(--space-6) auto; text-align: center; display: block;">
+        <h1 id="borrower-app-heading">Apply for an Enterprise Term Loan</h1>
+        <p>Instant decisioning powered by our automated credit evaluation engine. Transparent terms, no hidden fees.</p>
+      </div>
+
+      <div class="card" style="max-width: 800px; margin: 0 auto; box-shadow: var(--shadow-md);">
+        <!-- Stepper Navigation (Borrower Application Journey) -->
+        <nav class="stepper-nav" aria-label="Application Progress Steps">
+          <div class="step-item completed" id="step-nav-1">
+            <div class="step-circle">1</div>
+            <span class="step-label">Personal Info</span>
+          </div>
+          <div class="step-item completed" id="step-nav-2">
+            <div class="step-circle">2</div>
+            <span class="step-label">Employment</span>
+          </div>
+          <div class="step-item active" id="step-nav-3">
+            <div class="step-circle">3</div>
+            <span class="step-label">Loan Terms</span>
+          </div>
+          <div class="step-item" id="step-nav-4">
+            <div class="step-circle">4</div>
+            <span class="step-label">Doc Upload</span>
+          </div>
+        </nav>
+
+        <!-- Form Body with Interactive Sub-Panels -->
+        <form id="borrower-loan-form" onsubmit="submitBorrowerApplication(event)">
+          <!-- Step Panel 1: Personal (Simulated preview) -->
+          <div id="step-content-1" style="display: none;">
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label for="borrower-first-name" class="form-label">First Legal Name</label>
+                <input type="text" id="borrower-first-name" class="form-control" value="Marcus">
+              </div>
+              <div class="form-group">
+                <label for="borrower-last-name" class="form-label">Last Legal Name</label>
+                <input type="text" id="borrower-last-name" class="form-control" value="Sterling">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Panel 2: Employment & Income (Simulated preview) -->
+          <div id="step-content-2" style="display: none;">
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label for="borrower-employer" class="form-label">Primary Employer</label>
+                <input type="text" id="borrower-employer" class="form-control" value="MedTech Innovations LLC">
+              </div>
+              <div class="form-group">
+                <label for="borrower-income" class="form-label">Gross Annual Income ($)</label>
+                <input type="number" id="borrower-income" class="form-control" value="124000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Panel 3: Loan Terms (Active Displayed) -->
+          <div id="step-content-3">
+            <h2 style="font-size: var(--font-size-base); font-weight: 700; margin-bottom: var(--space-4); color: var(--color-primary);">Step 3 of 4: Requested Loan Terms & Purpose</h2>
+            
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label for="requested-amount" class="form-label">Requested Loan Amount ($)</label>
+                <div class="input-with-icon">
+                  <span class="input-icon" aria-hidden="true">$</span>
+                  <input type="number" id="requested-amount" class="form-control" value="42500" min="5000" max="100000" step="500" oninput="calculateEstimatedPayment()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="loan-term-months" class="form-label">Repayment Term</label>
+                <select id="loan-term-months" class="form-select" onchange="calculateEstimatedPayment()">
+                  <option value="24">24 Months (2.0 Years)</option>
+                  <option value="36">36 Months (3.0 Years)</option>
+                  <option value="48" selected>48 Months (4.0 Years)</option>
+                  <option value="60">60 Months (5.0 Years)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="loan-purpose" class="form-label">Primary Loan Purpose</label>
+              <select id="loan-purpose" class="form-select">
+                <option value="debt_consolidation" selected>Debt Consolidation & Credit Refinancing</option>
+                <option value="home_renovation">Major Home Improvement</option>
+                <option value="business_expansion">Small Business Working Capital</option>
+                <option value="green_energy">Residential Solar & Clean Energy</option>
+              </select>
+            </div>
+
+            <!-- Estimated Payment Banner -->
+            <div style="background: var(--color-surface-muted); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: var(--space-6); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Estimated Monthly Payment</div>
+                <div style="font-size: var(--font-size-2xl); font-weight: 800; color: var(--color-accent);" id="calc-monthly-payment">$1,026.42 / mo</div>
+              </div>
+              <div style="text-align: right; font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                <div>Estimated APR: <strong>7.45% Fixed</strong></div>
+                <div>Origination Fee: <strong>$0.00 (Zero Fee)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Panel 4: Document Upload Preview (Borrower Application Journey) -->
+          <div id="step-content-4" style="margin-top: var(--space-4);">
+            <h2 style="font-size: var(--font-size-base); font-weight: 700; margin-bottom: var(--space-2); color: var(--color-primary);">Step 4 of 4: Identity & Income Document Upload</h2>
+            <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: var(--space-4);">Securely upload government-issued photo ID and most recent W-2 or bank statements for instant OCR processing.</p>
+
+            <div style="border: 2px dashed var(--color-border-strong); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; background: var(--color-surface-subtle); margin-bottom: var(--space-6);" role="region" aria-label="Drag and drop file upload area">
+              <div style="font-size: var(--font-size-2xl); margin-bottom: var(--space-2);">📁</div>
+              <div style="font-weight: 600; font-size: var(--font-size-sm); color: var(--color-primary);">Drag and drop tax forms or photo ID here</div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); margin-top: 4px;">Supported file formats: PDF, PNG, JPEG up to 25MB</div>
+              <button type="button" class="btn btn-secondary btn-sm" style="margin-top: var(--space-3);" onclick="document.getElementById('file-upload-input').click()">Browse Local Files</button>
+              <input type="file" id="file-upload-input" style="display: none;" onchange="handleFileUpload(this)">
+            </div>
+
+            <div id="uploaded-files-list">
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon">✓</div>
+                  <div>
+                    <div style="font-weight: 700; font-size: var(--font-size-sm);">W2_Tax_Year_2023.pdf (2.4 MB)</div>
+                    <div style="font-size: var(--font-size-xs); color: var(--color-success);">Ready for Automated OCR Verification</div>
+                  </div>
+                </div>
+                <span class="badge badge-approved">Uploaded</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Navigation Actions -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+            <button type="button" class="btn btn-secondary" onclick="switchScreen('underwriter-queue')">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="padding-left: var(--space-6); padding-right: var(--space-6);">
+              Submit Loan Application &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: BORROWER REAL-TIME STATUS TRACKER (Real-Time Status Milestones) -->
+    <section id="status-tracker" class="app-screen" aria-labelledby="tracker-heading">
+      <div class="page-hero" style="max-width: 860px; margin: 0 auto var(--space-6) auto;">
+        <div class="hero-titles">
+          <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+            <span class="badge badge-review">Application In Flight</span>
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Ref: #APP-2024-8841</span>
+          </div>
+          <h1 id="tracker-heading">Real-Time Loan Status Tracker</h1>
+          <p>Live automated milestone tracker for Marcus Sterling ($42,500.00 / 48 Months Term).</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary btn-sm" onclick="printStatusSummary()">Print Summary</button>
+        </div>
+      </div>
+
+      <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6);">
+        <!-- Active Milestone Tracker Timeline (Real-Time Status Milestones) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Decision Pipeline Milestones</h2>
+            <span style="font-size: var(--font-size-xs); color: var(--color-success); font-weight: 600;">Last Updated: Just Now</span>
+          </div>
+
+          <div class="timeline" role="list">
+            <!-- Milestone 1: Submitted -->
+            <div class="timeline-item completed" role="listitem">
+              <div class="timeline-marker">✓</div>
+              <div class="timeline-content">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-primary);">1. Application Received & Ingested</h3>
+                  <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Oct 24, 09:12 AM</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  All borrower details and submitted identity documents received securely into our encrypted portal.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 2: Automated Screening -->
+            <div class="timeline-item completed" role="listitem">
+              <div class="timeline-marker">✓</div>
+              <div class="timeline-content">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-primary);">2. Automated Credit & Document Screening</h3>
+                  <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Oct 24, 09:14 AM</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  Identity verified through OFAC/KYC clearinghouse. OCR parsing extracted gross annual earnings of $124,000 from W-2 form.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 3: Underwriting Review -->
+            <div class="timeline-item current" role="listitem">
+              <div class="timeline-marker">3</div>
+              <div class="timeline-content" style="border-left: 4px solid var(--color-accent);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-accent);">3. Senior Underwriting Desk Review (Current Phase)</h3>
+                  <span class="badge badge-review">In Progress</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  Our underwriter is reviewing secondary liquid asset reserves. Expected turnaround time is less than 30 minutes.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 4: Final Decision -->
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-marker">4</div>
+              <div class="timeline-content" style="opacity: 0.7;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-muted);">4. Final Decision & Electronic Signing</h3>
+                  <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Pending Step 3</span>
+                </div>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 4px;">
+                  Upon approval, your formal loan agreement will be generated for instant DocuSign electronic signature.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Condition Checklist Card (Real-Time Status Milestones) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Pre-Funding Condition Checklist</h2>
+            <span class="badge badge-approved">2 of 3 Cleared</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <span style="color: var(--color-success); font-weight: 800;">✓</span>
+                <div>
+                  <div style="font-size: var(--font-size-sm); font-weight: 600;">Government Identity Verification (REAL ID)</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Cleared via LexisNexis Biometric matching</div>
+                </div>
+              </div>
+              <span class="badge badge-approved">Cleared</span>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); background: var(--color-surface-subtle); border-radius: var(--radius-md);">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <span style="color: var(--color-success); font-weight: 800;">✓</span>
+                <div>
+                  <div style="font-size: var(--font-size-sm); font-weight: 600;">Proof of Stable Income & Active Employment</div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">Cleared via electronic payroll verification</div>
+                </div>
+              </div>
+              <span class="badge badge-approved">Cleared</span>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-md);">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <span style="color: var(--color-warning); font-weight: 800;">◷</span>
+                <div>
+                  <div style="font-size: var(--font-size-sm); font-weight: 600; color: #92400e;">Final Underwriter Desk Concurrence</div>
+                  <div style="font-size: var(--font-size-xs); color: #b45309;">Underwriter Sarah Jenkins reviewing debt service ratio</div>
+                </div>
+              </div>
+              <span class="badge badge-review">Pending Desk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DECISIONING & MANUAL OVERRIDE MODAL (Decisioning & Audit Trail) -->
+  <div id="decision-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Underwriter Decision: <span id="modal-decision-type">Approve</span></h2>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeDecisionModal()" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--color-surface-subtle); padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-4); font-size: var(--font-size-sm);">
+          <div>Application: <strong id="modal-app-id">APP-2024-8841</strong> (Marcus Sterling)</div>
+          <div>Requested Amount: <strong>$42,500.00</strong> | Risk Grade: <strong>Tier B (FICO 718)</strong></div>
+        </div>
+
+        <div class="form-group">
+          <label for="override-rationale" class="form-label">Mandatory Underwriting Rationale & Override Notes *</label>
+          <textarea id="override-rationale" class="form-control" rows="4" placeholder="Document specific justification, compensating factors (e.g., strong liquidity, long employment tenure), or reasons for document requests..."></textarea>
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-subtle);">This note will be permanently recorded with your user audit stamp.</span>
+        </div>
+
+        <div class="form-group" id="doc-request-field" style="display: none;">
+          <label for="requested-doc-type" class="form-label">Specify Document Required from Borrower</label>
+          <select id="requested-doc-type" class="form-select">
+            <option value="bank_statements">2 Most Recent Consecutive Bank Statements</option>
+            <option value="pnl_statement">Year-to-Date Profit & Loss Statement</option>
+            <option value="tax_returns">Prior 2 Years Form 1040 Federal Tax Returns</option>
+            <option value="utility_bill">Current Utility Bill for Proof of Address</option>
+          </select>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3);">
+          <input type="checkbox" id="compliance-acknowledgment" checked>
+          <label for="compliance-acknowledgment" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+            I certify this decision complies with ECOA (Reg B), Fair Lending policies, and enterprise credit limits.
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeDecisionModal()">Cancel</button>
+        <button type="button" id="confirm-decision-btn" class="btn btn-success" onclick="executeDecisionAction()">
+          Confirm & Stamp Decision
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Global Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-container">
+      <div>
+        <strong>AutoLoan Enterprise Decisioning Platform</strong> &copy; 2024. All rights reserved.
+        <div style="margin-top: 2px;">Licensed under Federal Credit Operations System guidelines.</div>
+      </div>
+      <div class="footer-compliance">
+        <span>WCAG 2.1 AA Compliant</span>
+        <span>Equal Housing Lender</span>
+        <span>SOC 2 Type II Certified</span>
+        <span>OFAC / Reg B Audited</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Interaction & Screen Routing Scripts -->
+  <script>
+    // Screen Router
+    function switchScreen(screenId) {
+      const screens = document.querySelectorAll('.app-screen');
+      screens.forEach(screen => {
+        screen.classList.remove('active-screen');
+      });
+
+      const targetScreen = document.getElementById(screenId);
+      if (targetScreen) {
+        targetScreen.classList.add('active-screen');
+      }
+
+      // Update Nav Link active state
+      const navLinks = document.querySelectorAll('.app-nav .nav-link');
+      navLinks.forEach(link => link.classList.remove('active'));
+      const activeNav = document.getElementById('nav-' + screenId);
+      if (activeNav) {
+        activeNav.classList.add('active');
+      }
+
+      window.location.hash = screenId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Open Credit Risk Dossier from Queue
+    function openDossierScreen(appId, applicantName, loanAmount, score, dti) {
+      document.getElementById('dossier-app-id').textContent = appId;
+      document.getElementById('dossier-applicant-name').textContent = applicantName;
+      document.getElementById('dossier-loan-amount').textContent = loanAmount;
+      document.getElementById('dossier-score').textContent = score + ' FICO 9';
+      document.getElementById('dossier-dti').textContent = dti;
+      switchScreen('review-dossier');
+    }
+
+    // Modal Decision System (Decisioning & Audit Trail)
+    let currentDecisionType = 'Approve';
+    function openDecisionModal(type) {
+      currentDecisionType = type;
+      const modal = document.getElementById('decision-modal-overlay');
+      const titleSpan = document.getElementById('modal-decision-type');
+      const confirmBtn = document.getElementById('confirm-decision-btn');
+      const docField = document.getElementById('doc-request-field');
+      const rationaleBox = document.getElementById('override-rationale');
+
+      titleSpan.textContent = type;
+      rationaleBox.value = '';
+
+      if (type === 'Approve') {
+        confirmBtn.className = 'btn btn-success';
+        confirmBtn.textContent = 'Confirm Final Approval';
+        docField.style.display = 'none';
+        rationaleBox.placeholder = 'Applicant exceeds liquid reserve requirements. DTI of 38.2% mitigated by 4.5 year tenure and verified residual income.';
+      } else if (type === 'Reject') {
+        confirmBtn.className = 'btn btn-danger';
+        confirmBtn.textContent = 'Confirm Adverse Rejection';
+        docField.style.display = 'none';
+        rationaleBox.placeholder = 'Document adverse action reasons for Notice of Action Taken (e.g. debt ratio exceeds risk tolerance).';
+      } else {
+        confirmBtn.className = 'btn btn-primary';
+        confirmBtn.textContent = 'Send Document Request';
+        docField.style.display = 'block';
+        rationaleBox.placeholder = 'Explain reason additional verification is required before final credit determination.';
+      }
+
+      modal.classList.add('active');
+      rationaleBox.focus();
+    }
+
+    function closeDecisionModal() {
+      document.getElementById('decision-modal-overlay').classList.remove('active');
+    }
+
+    function executeDecisionAction() {
+      const rationale = document.getElementById('override-rationale').value.trim();
+      if (!rationale) {
+        alert('Mandatory Underwriting Rationale is required for regulatory audit compliance.');
+        return;
+      }
+
+      // Add note to audit list
+      const auditList = document.getElementById('audit-trail-list');
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const newAuditItem = document.createElement('div');
+      newAuditItem.style.padding = 'var(--space-3)';
+      newAuditItem.style.background = '#ecfdf5';
+      newAuditItem.style.border = '1px solid #a7f3d0';
+      newAuditItem.style.borderRadius = 'var(--radius-md)';
+      newAuditItem.style.fontSize = 'var(--font-size-sm)';
+      const r_newAuditItem = document.createRange(); r_newAuditItem.selectNodeContents(newAuditItem); newAuditItem.appendChild(r_newAuditItem.createContextualFragment(`
+        <div style="display: flex; justify-content: space-between; font-weight: 700; color: #065f46;">
+          <span>Sarah Jenkins (Senior UW) - ${currentDecisionType}</span>
+          <span style="font-size: 11px;">Today, ${now}</span>
+        </div>
+        <p style="color: #047857; font-size: var(--font-size-xs); margin-top: 4px;">
+          ${rationale}
+        </p>
+      `));
+      auditList.prepend(newAuditItem);
+
+      closeDecisionModal();
+      alert(`Decision [${currentDecisionType}] recorded with immutable audit stamp.`);
+    }
+
+    // Queue Filters & Search (Underwriter Queue & Operations)
+    function filterByStatus(status, tabElement) {
+      document.querySelectorAll('.tab-pills .tab-pill').forEach(btn => btn.classList.remove('active'));
+      tabElement.classList.add('active');
+
+      const rows = document.querySelectorAll('#queue-table-body tr');
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        if (status === 'all' || rowStatus === status) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function filterQueueTable() {
+      const searchQuery = document.getElementById('queue-search-input').value.toLowerCase();
+      const tierFilter = document.getElementById('queue-tier-filter').value;
+      const rows = document.querySelectorAll('#queue-table-body tr');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowTier = row.getAttribute('data-tier');
+        const matchesSearch = text.includes(searchQuery);
+        const matchesTier = !tierFilter || rowTier === tierFilter;
+
+        if (matchesSearch && matchesTier) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function sortQueueTable() {
+      // Functional sort demonstration
+      alert('Queue list re-indexed by selection criteria.');
+    }
+
+    function calculateEstimatedPayment() {
+      const amount = parseFloat(document.getElementById('requested-amount').value) || 42500;
+      const termMonths = parseInt(document.getElementById('loan-term-months').value) || 48;
+      const annualRate = 0.0745;
+      const monthlyRate = annualRate / 12;
+
+      const monthlyPayment = (amount * monthlyRate * Math.pow(1 + monthlyRate, termMonths)) / (Math.pow(1 + monthlyRate, termMonths) - 1);
+      document.getElementById('calc-monthly-payment').textContent = `$${monthlyPayment.toFixed(2)} / mo`;
+    }
+
+    function submitBorrowerApplication(event) {
+      event.preventDefault();
+      alert('Application submitted successfully! Redirecting to live milestone status tracker.');
+      switchScreen('status-tracker');
+    }
+
+    function previewDocument(docName) {
+      alert(`Opening verified document: ${docName}`);
+    }
+
+    function exportQueueReport() {
+      alert('Queue CSV export generated with 128 records.');
+    }
+
+    function refreshQueueData() {
+      alert('Application queue refreshed. Decision engine is operational.');
+    }
+
+    function exportAnalyticsReport() {
+      alert('Portfolio analytics PDF deck exported.');
+    }
+
+    function printStatusSummary() {
+      window.print();
+    }
+
+    function handleFileUpload(input) {
+      if (input.files && input.files[0]) {
+        alert(`File uploaded: ${input.files[0].name}. Automated OCR verification initialized.`);
+      }
+    }
+
+    // Initialize initial screen based on hash if present
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        switchScreen(hash);
+      }
+    });
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
