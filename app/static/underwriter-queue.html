@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Underwriting Operations Queue - AutoLoan Enterprise</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to primary content</a>
+
+  <!-- Shared Global Header -->
+  <header class="app-header" role="banner">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo" aria-hidden="true">AL</div>
+        <div>
+          <span class="brand-title">AutoLoan Enterprise</span>
+          <span class="brand-badge" style="margin-left: 8px;">Decisioning v4.2</span>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Main Navigation">
+        <a href="underwriter-queue.html" class="nav-link active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>
+          Underwriter Queue
+        </a>
+        <a href="review-dossier.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Credit Dossier
+        </a>
+        <a href="operations-analytics.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Operations Analytics
+        </a>
+        <a href="borrower-application.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Borrower Portal
+        </a>
+        <a href="status-tracker.html" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Live Status
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-profile-badge">
+          <div class="user-avatar" aria-hidden="true">SJ</div>
+          <div>
+            <div style="font-weight: 700; color: #ffffff;">Sarah Jenkins, Senior UW</div>
+            <div style="color: #94a3b8; font-size: 11px;">Operations Desk A</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Underwriting Queue (Underwriter Queue & Operations) -->
+  <main id="main-content" class="app-main" role="main">
+    <section aria-labelledby="queue-heading">
+      <div class="page-hero">
+        <div class="hero-titles">
+          <h1 id="queue-heading">Underwriting Operations Queue</h1>
+          <p>Real-time application intake, automated risk triage, and manual underwriting pipeline.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary btn-sm" onclick="alert('Exporting CSV...')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="alert('Refreshing Queue...')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            Refresh Queue
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Pipeline KPI Cards -->
+      <div class="grid-cols-4" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+          <span class="stat-label">Total in Queue</span>
+          <span class="stat-value">128</span>
+          <span class="stat-trend trend-up">↑ 14 new past hour</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Awaiting Underwriter Review</span>
+          <span class="stat-value" style="color: var(--color-warning);">24</span>
+          <span class="stat-trend">Median SLA: 42 mins</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Auto-Approved Today</span>
+          <span class="stat-value" style="color: var(--color-success);">86</span>
+          <span class="stat-trend trend-up">67.2% STP Rate</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending Additional Docs</span>
+          <span class="stat-value" style="color: var(--color-accent);">18</span>
+          <span class="stat-trend">Borrower action required</span>
+        </div>
+      </div>
+
+      <!-- Filters & Controls Bar (Underwriter Queue & Operations) -->
+      <div class="card" style="margin-bottom: var(--space-6);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
+          <!-- Status Tabs -->
+          <div class="tab-pills" role="tablist" aria-label="Queue Status Filter">
+            <button class="tab-pill active" role="tab" aria-selected="true" onclick="filterByStatus('all', this)">All (128)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Under Review', this)">Under Review (24)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Auto-Approved', this)">Auto-Approved (86)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Pending Documents', this)">Pending Docs (18)</button>
+            <button class="tab-pill" role="tab" aria-selected="false" onclick="filterByStatus('Rejected', this)">Rejected (12)</button>
+          </div>
+
+          <!-- Search & Select Filter Controls -->
+          <div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap;">
+            <div class="input-with-icon" style="width: 240px;">
+              <span class="input-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="queue-search-input" class="form-control" placeholder="Search applicant, ID, SSN..." onkeyup="filterQueueTable()">
+            </div>
+
+            <select id="queue-tier-filter" class="form-select" onchange="filterQueueTable()" aria-label="Filter by Risk Tier">
+              <option value="">All Risk Tiers</option>
+              <option value="Tier A">Tier A (Low Risk)</option>
+              <option value="Tier B">Tier B (Medium Risk)</option>
+              <option value="Tier C">Tier C (Elevated)</option>
+              <option value="Tier D">Tier D (High Risk)</option>
+            </select>
+
+            <select class="form-select" aria-label="Sort Order">
+              <option value="date-desc">Newest Submission</option>
+              <option value="amount-desc">Loan Amount (High to Low)</option>
+              <option value="dti-desc">DTI Ratio (High to Low)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Queue Data Table (Underwriter Queue & Operations) -->
+      <div class="table-responsive">
+        <table class="data-table" id="applications-table">
+          <thead>
+            <tr>
+              <th scope="col">Application ID</th>
+              <th scope="col">Applicant Name</th>
+              <th scope="col">Loan Amount</th>
+              <th scope="col">Loan Purpose</th>
+              <th scope="col">Credit Score</th>
+              <th scope="col">DTI</th>
+              <th scope="col">Risk Tier</th>
+              <th scope="col">Status</th>
+              <th scope="col">Submission Date</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="queue-table-body">
+            <tr data-status="Under Review" data-tier="Tier B">
+              <td><strong>APP-2024-8841</strong></td>
+              <td>Marcus Sterling</td>
+              <td>$42,500</td>
+              <td>Debt Consolidation</td>
+              <td>718 (Equifax)</td>
+              <td>38.2%</td>
+              <td><span class="tier-badge tier-b">Tier B</span></td>
+              <td><span class="badge badge-review">Under Review</span></td>
+              <td>Oct 24, 2024 09:14 AM</td>
+              <td>
+                <a href="review-dossier.html" class="btn btn-primary btn-sm">Review File</a>
+              </td>
+            </tr>
+            <tr data-status="Auto-Approved" data-tier="Tier A">
+              <td><strong>APP-2024-8840</strong></td>
+              <td>Elena Rostova</td>
+              <td>$28,000</td>
+              <td>Home Improvement</td>
+              <td>784 (Experian)</td>
+              <td>21.4%</td>
+              <td><span class="tier-badge tier-a">Tier A</span></td>
+              <td><span class="badge badge-approved">Auto-Approved</span></td>
+              <td>Oct 24, 2024 08:45 AM</td>
+              <td>
+                <a href="review-dossier.html" class="btn btn-secondary btn-sm">Inspect</a>
+              </td>
+            </tr>
+            <tr data-status="Pending Documents" data-tier="Tier C">
+              <td><strong>APP-2024-8839</strong></td>
+              <td>David Vance</td>
+              <td>$55,000</td>
+              <td>Commercial Vehicle</td>
+              <td>662 (TransUnion)</td>
+              <td>41.8%</td>
+              <td><span class="tier-badge tier-c">Tier C</span></td>
+              <td><span class="badge badge-docs">Pending Documents</span></td>
+              <td>Oct 24, 2024 08:12 AM</td>
+              <td>
+                <a href="review-dossier.html" class="btn btn-secondary btn-sm">Request Docs</a>
+              </td>
+            </tr>
+            <tr data-status="Under Review" data-tier="Tier B">
+              <td><strong>APP-2024-8838</strong></td>
+              <td>Amina Al-Mansoor</td>
+              <td>$35,000</td>
+              <td>Solar Installation</td>
+              <td>724 (Equifax)</td>
+              <td>34.1%</td>
+              <td><span class="tier-badge tier-b">Tier B</span></td>
+              <td><span class="badge badge-review">Under Review</span></td>
+              <td>Oct 24, 2024 07:55 AM</td>
+              <td>
+                <a href="review-dossier.html" class="btn btn-primary btn-sm">Review File</a>
+              </td>
+            </tr>
+            <tr data-status="Rejected" data-tier="Tier D">
+              <td><strong>APP-2024-8837</strong></td>
+              <td>Jason K. Miller</td>
+              <td>$60,000</td>
+              <td>Personal Loan</td>
+              <td>540 (Experian)</td>
+              <td>52.7%</td>
+              <td><span class="tier-badge tier-d">Tier D</span></td>
+              <td><span class="badge badge-rejected">Rejected</span></td>
+              <td>Oct 24, 2024 07:20 AM</td>
+              <td>
+                <a href="review-dossier.html" class="btn btn-secondary btn-sm">View Audit</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Global Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-container">
+      <div>
+        <strong>AutoLoan Enterprise Decisioning Platform</strong> &copy; 2024. All rights reserved.
+        <div style="margin-top: 2px;">Licensed under Federal Credit Operations System guidelines.</div>
+      </div>
+      <div class="footer-compliance">
+        <span>WCAG 2.1 AA Compliant</span>
+        <span>Equal Housing Lender</span>
+        <span>SOC 2 Type II Certified</span>
+        <span>OFAC / Reg B Audited</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterByStatus(status, tabElement) {
+      document.querySelectorAll('.tab-pills .tab-pill').forEach(btn => btn.classList.remove('active'));
+      tabElement.classList.add('active');
+
+      const rows = document.querySelectorAll('#queue-table-body tr');
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        if (status === 'all' || rowStatus === status) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function filterQueueTable() {
+      const searchQuery = document.getElementById('queue-search-input').value.toLowerCase();
+      const tierFilter = document.getElementById('queue-tier-filter').value;
+      const rows = document.querySelectorAll('#queue-table-body tr');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowTier = row.getAttribute('data-tier');
+        const matchesSearch = text.includes(searchQuery);
+        const matchesTier = !tierFilter || rowTier === tierFilter;
+
+        if (matchesSearch && matchesTier) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
