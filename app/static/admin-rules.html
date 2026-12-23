@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALAS - Admin Rule Management &amp; Simulator (/admin/rules)</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <!-- WCAG 2.1 AA Skip Navigation -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="applicant-dashboard.html" class="brand-container" aria-label="ALAS Home">
+        <div class="brand-logo-mark">A</div>
+        <div class="brand-title">
+          ALAS <span class="brand-subtitle">v2.4-deterministic</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Application Navigation">
+        <a href="applicant-dashboard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard
+        </a>
+        <a href="application-wizard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          New Loan
+        </a>
+        <a href="admin-rules.html" class="nav-item active" aria-current="page">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Decision Rules
+        </a>
+        <a href="admin-audit-logs.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Audit &amp; Replay
+        </a>
+      </nav>
+
+      <div class="header-user-profile">
+        <div class="user-badge" title="Authenticated with OIDC PKCE">
+          <span class="user-role-indicator" aria-hidden="true"></span>
+          <span>admin.sarah@apexcredit.com</span>
+          <span class="badge badge-info" style="font-size: 10px; padding: 1px 4px;">ADMIN (MFA)</span>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm" style="color: white; border-color: var(--color-primary-700);">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Decision Rule Table Configurations</h1>
+        <p class="page-header-description">
+ Maintain deterministic credit tiering, DTI ceilings, and APR spread tables.
+ </p>
+      </div>
+      <div class="page-header-actions">
+        <button type="button" class="btn btn-secondary" onclick="toggleSimulatorDrawer(true)" aria-label="Open interactive rule simulator drawer">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+ Open Rule Simulator Drawer
+ </button>
+        <button type="button" class="btn btn-primary" onclick="openDraftRuleModal()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          Create Draft Rule
+        </button>
+      </div>
+    </div>
+
+    <!-- Single Active Constraint Banner -->
+    <div class="alert-banner alert-info">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <div>
+        <strong>Strict Invariant:</strong> Only a single decision rule version can be in an <code>ACTIVE</code> state simultaneously. Publishing a draft rule atomically transitions the current active version to <code>RETIRED</code>.
+      </div>
+    </div>
+
+    <!-- Rule Versions Table -->
+    <div class="table-container">
+      <table id="jtc-table-1" class="data-table" aria-label="Decision Table Rule Versions">
+        <thead>
+          <tr>
+            <th>Version ID</th>
+            <th>Status</th>
+            <th>DTI Max Ceiling</th>
+            <th>Min Credit Score</th>
+            <th>Base APR Schedule</th>
+            <th>Published At</th>
+            <th>Author</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jtc-tbody-1">
+          <tr style="background: var(--color-success-50);">
+            <td><strong style="font-family: var(--font-family-mono);">v2.4.0 (PROD)</strong></td>
+            <td><span class="badge badge-active">&bull; CURRENT ACTIVE</span></td>
+            <td>35.0% (Hard Max 43.0%)</td>
+            <td>620</td>
+            <td>Prime: 6.25% &bull; Near-Prime: 9.75%</td>
+            <td>2025-01-15 09:30 UTC</td>
+            <td>sarah.lin@apexcredit.com</td>
+            <td>
+              <button class="btn btn-secondary btn-sm" onclick="toggleSimulatorDrawer(true, 'v2.4.0')">Simulate</button>
+            </td>
+          </tr>
+          <tr>
+            <td><strong style="font-family: var(--font-family-mono);">v2.5.0-rc1</strong></td>
+            <td><span class="badge badge-draft">&bull; DRAFT</span></td>
+            <td>38.0% (Hard Max 45.0%)</td>
+            <td>600</td>
+            <td>Prime: 5.95% &bull; Near-Prime: 8.95%</td>
+            <td>In Review</td>
+            <td>alex.kumar@apexcredit.com</td>
+            <td>
+              <div style="display: flex; gap: var(--spacing-2);">
+                <button class="btn btn-primary btn-sm" onclick="openPublishConfirmModal('v2.5.0-rc1')">Publish (MFA)</button>
+                <button class="btn btn-secondary btn-sm" onclick="toggleSimulatorDrawer(true, 'v2.5.0-rc1')">Dry Run</button>
+              </div>
+            </td>
+          </tr>
+          <tr style="opacity: 0.75;">
+            <td><strong style="font-family: var(--font-family-mono);">v2.3.2</strong></td>
+            <td><span class="badge badge-inactive">RETIRED</span></td>
+            <td>35.0% (Hard Max 40.0%)</td>
+            <td>640</td>
+            <td>Prime: 6.75% &bull; Near-Prime: 10.25%</td>
+            <td>2024-10-01 11:00 UTC</td>
+            <td>sarah.lin@apexcredit.com</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="toggleSimulatorDrawer(true, 'v2.3.2')">Replay</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- MODAL: DRAFT RULE CONFIGURATION -->
+  <div id="draft-rule-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="draft-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="draft-modal-title" class="card-title" style="font-size: var(--font-size-xl);">Configure New Decision Rule Version</h2>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeDraftRuleModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="create-draft-form" onsubmit="event.preventDefault(); saveDraftRule();">
+          <div class="form-group">
+            <label for="draft-version-id" class="form-label">Version Identifier</label>
+            <input type="text" id="draft-version-id" class="form-control" value="v2.5.0-rc2" required>
+          </div>
+
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="draft-dti-ceiling" class="form-label">DTI Auto-Approve Ceiling (%)</label>
+              <input type="number" id="draft-dti-ceiling" class="form-control" value="36.0" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="draft-dti-hard-max" class="form-label">DTI Hard Reject Limit (%)</label>
+              <input type="number" id="draft-dti-hard-max" class="form-control" value="43.0" step="0.1" required>
+            </div>
+          </div>
+
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="draft-min-credit" class="form-label">Minimum Score for Prime Tier</label>
+              <input type="number" id="draft-min-credit" class="form-control" value="720" required>
+            </div>
+            <div class="form-group">
+              <label for="draft-prime-apr" class="form-label">Base Prime APR (%)</label>
+              <input type="number" id="draft-prime-apr" class="form-control" value="5.85" step="0.05" required>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="margin: var(--spacing-4) -24px -24px -24px;">
+            <button type="button" class="btn btn-secondary" onclick="closeDraftRuleModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Draft Configuration</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SINGLE-ACTIVE PUBLISH CONFIRMATION -->
+  <div id="publish-rule-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header" style="background: var(--color-warning-50);">
+        <h2 id="publish-modal-title" class="card-title" style="color: var(--color-warning-800); font-size: var(--font-size-xl);">
+          Promote Rule to Live Production
+        </h2>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closePublishModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+          You are about to promote <strong id="publish-target-version">v2.5.0-rc1</strong> to the sole <strong>ACTIVE</strong> production rule.
+        </p>
+
+        <div class="alert-banner alert-warning" style="margin: var(--spacing-4) 0; font-size: var(--font-size-xs);">
+          <strong>Atomic Transition Invariant:</strong>
+          Current production rule <code>v2.4.0</code> will be automatically transitioned to <code>RETIRED</code>.
+        </div>
+
+        <div class="form-group">
+          <label for="publish-admin-mfa" class="form-label">Admin TOTP Authorization</label>
+          <input type="text" id="publish-admin-mfa" class="form-control" placeholder="Enter 6-digit MFA code" value="382901" style="font-family: var(--font-family-mono); font-weight: bold; letter-spacing: 0.2em;">
+        </div>
+
+        <div class="modal-footer" style="margin: var(--spacing-4) -24px -24px -24px;">
+          <button type="button" class="btn btn-secondary" onclick="closePublishModal()">Cancel</button>
+          <button type="button" class="btn btn-danger" onclick="executeRulePublish()">Authorize &amp; Promote to Active</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER: RULE SIMULATOR -->
+  <div id="drawer-backdrop" class="drawer-overlay" onclick="toggleSimulatorDrawer(false)"></div>
+  <aside id="rule-simulator-drawer" class="drawer" aria-label="Dry-Run Rule Simulator Drawer">
+    <div class="drawer-header">
+      <div>
+        <h2 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" fill="none" stroke="var(--color-accent-cyan)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Interactive Rule Simulator
+        </h2>
+        <p style="font-size: var(--font-size-xs); color: var(--color-primary-500);">
+ Dry-Run Evaluation without Database Persistence
+ </p>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline" style="color: white; border-color: var(--color-primary-700);" onclick="toggleSimulatorDrawer(false)" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="form-group">
+        <label for="sim-rule-version" class="form-label">Evaluation Rule Target</label>
+        <select id="sim-rule-version" class="form-control form-select">
+          <option value="v2.4.0">v2.4.0 (Current Active Production)</option>
+          <option value="v2.5.0-rc1" selected>v2.5.0-rc1 (Draft Candidate)</option>
+          <option value="v2.3.2">v2.3.2 (Retired Baseline)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sim-income" class="form-label">Simulated Monthly Income ($)</label>
+        <input type="number" id="sim-income" class="form-control" value="7200" oninput="runDryRunSimulation()">
+      </div>
+
+      <div class="form-group">
+        <label for="sim-debt" class="form-label">Simulated Monthly Debt ($)</label>
+        <input type="number" id="sim-debt" class="form-control" value="2100" oninput="runDryRunSimulation()">
+      </div>
+
+      <div class="form-group">
+        <label for="sim-credit" class="form-label">Bureau Credit Score [300-850]</label>
+        <input type="number" id="sim-credit" class="form-control" value="685" min="300" max="850" oninput="runDryRunSimulation()">
+      </div>
+
+      <div class="form-group">
+        <label for="sim-amount" class="form-label">Loan Amount ($)</label>
+        <input type="number" id="sim-amount" class="form-control" value="30000" oninput="runDryRunSimulation()">
+      </div>
+
+      <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--spacing-4); margin-top: var(--spacing-4);">
+        <h3 style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3);">
+          Dry-Run Simulation Output (Transient Memory)
+        </h3>
+
+        <div id="sim-result-box" style="background: var(--color-surface-muted); border-radius: var(--radius-lg); padding: var(--spacing-4); border: 1px solid var(--color-border-strong);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-2);">
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">DECISION OUTCOME:</span>
+            <span id="sim-badge" class="badge badge-approved">APPROVED</span>
+          </div>
+          <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--color-success-700);" id="sim-apr">
+            7.45% APR
+          </div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-top: var(--spacing-1);">
+            Computed DTI: <strong id="sim-dti">29.17%</strong> (Threshold: &le; 38.0%)
+          </div>
+          <div style="margin-top: var(--spacing-3); font-size: var(--font-size-xs); color: var(--color-text-muted); font-family: var(--font-family-mono);">
+            Checksum: <code id="sim-checksum">sim:e149a029bd...</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-secondary" onclick="toggleSimulatorDrawer(false)">Close Simulator</button>
+      <button type="button" class="btn btn-primary" onclick="runDryRunSimulation()">Re-evaluate Dry Run</button>
+    </div>
+  </aside>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Automatic Loan Approval System (ALAS) Web SPA</strong> &bull; Variant A
+        <div style="margin-top: 4px; color: var(--color-primary-500);">
+          Traceability: ARCH-11867 / ARCH-11879 &bull; WCAG 2.1 Level AA Compliant
+        </div>
+      </div>
+      <div style="display: flex; gap: var(--spacing-4);">
+        <a href="applicant-dashboard.html" style="color: inherit; text-decoration: none;">Dashboard</a>
+        <a href="application-wizard.html" style="color: inherit; text-decoration: none;">Wizard</a>
+        <a href="admin-rules.html" style="color: inherit; text-decoration: none;">Rules</a>
+        <a href="admin-audit-logs.html" style="color: inherit; text-decoration: none;">Audit Logs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleSimulatorDrawer(open, version) {
+      const drawer = document.getElementById('rule-simulator-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        if (version) {
+          const select = document.getElementById('sim-rule-version');
+          select.value = version;
+        }
+        drawer.classList.add('active');
+        backdrop.classList.add('active');
+        runDryRunSimulation();
+      } else {
+        drawer.classList.remove('active');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    function runDryRunSimulation() {
+      const income = parseFloat(document.getElementById('sim-income').value) || 1;
+      const debt = parseFloat(document.getElementById('sim-debt').value) || 0;
+      const score = parseInt(document.getElementById('sim-credit').value, 10);
+      const dti = ((debt / income) * 100).toFixed(2);
+
+      document.getElementById('sim-dti').textContent = dti + '%';
+      const badge = document.getElementById('sim-badge');
+      const apr = document.getElementById('sim-apr');
+
+      if (dti > 45.0 || score < 600) {
+        badge.className = 'badge badge-rejected';
+        badge.textContent = 'SIMULATED REJECT';
+        apr.textContent = 'DECLINED';
+        apr.style.color = 'var(--color-danger-600)';
+      } else if (dti > 38.0 || score < 670) {
+        badge.className = 'badge badge-review';
+        badge.textContent = 'SIMULATED REVIEW';
+        apr.textContent = '8.95% APR';
+        apr.style.color = 'var(--color-warning-800)';
+      } else {
+        badge.className = 'badge badge-approved';
+        badge.textContent = 'SIMULATED APPROVAL';
+        apr.textContent = '5.95% APR';
+        apr.style.color = 'var(--color-success-700)';
+      }
+      document.getElementById('sim-checksum').textContent = 'sim:' + Math.random().toString(16).substring(2, 12);
+    }
+
+    function openDraftRuleModal() {
+      document.getElementById('draft-rule-modal').classList.add('active');
+    }
+    function closeDraftRuleModal() {
+      document.getElementById('draft-rule-modal').classList.remove('active');
+    }
+    function saveDraftRule() {
+      const version = document.getElementById('draft-version-id').value;
+      alert('Draft Rule ' + version + ' saved to local draft catalog! Ready for dry-run simulation in drawer.');
+      closeDraftRuleModal();
+    }
+
+    function openPublishConfirmModal(version) {
+      document.getElementById('publish-target-version').textContent = version;
+      document.getElementById('publish-rule-modal').classList.add('active');
+    }
+    function closePublishModal() {
+      document.getElementById('publish-rule-modal').classList.remove('active');
+    }
+    function executeRulePublish() {
+      const mfa = document.getElementById('publish-admin-mfa').value;
+      if (!mfa || mfa.length < 6) {
+        alert('Admin MFA code required to satisfy OIDC PKCE security threshold.');
+        return;
+      }
+      alert('Atomic transition executed:\nv2.5.0-rc1 is now ACTIVE.\nFormer production rule v2.4.0 transitioned to RETIRED.');
+      closePublishModal();
+    }
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

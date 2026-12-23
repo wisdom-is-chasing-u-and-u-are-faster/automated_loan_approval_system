@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALAS - Loan Application Wizard (/applicant/applications/new)</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <!-- WCAG 2.1 AA Skip Navigation -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="applicant-dashboard.html" class="brand-container" aria-label="ALAS Home">
+        <div class="brand-logo-mark">A</div>
+        <div class="brand-title">
+          ALAS <span class="brand-subtitle">v2.4-deterministic</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Application Navigation">
+        <a href="applicant-dashboard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard
+        </a>
+        <a href="application-wizard.html" class="nav-item active" aria-current="page">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          New Loan
+        </a>
+        <a href="admin-rules.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Decision Rules
+        </a>
+        <a href="admin-audit-logs.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Audit &amp; Replay
+        </a>
+      </nav>
+
+      <div class="header-user-profile">
+        <div class="user-badge" title="Authenticated with OIDC PKCE">
+          <span class="user-role-indicator" aria-hidden="true"></span>
+          <span>admin.sarah@apexcredit.com</span>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm" style="color: white; border-color: var(--color-primary-700);">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Loan Application Wizard</h1>
+        <p class="page-header-description">
+ Submit applicant financial telemetry for sub-1.5s real-time deterministic evaluation.
+ </p>
+      </div>
+      <div class="page-header-actions">
+        <div class="badge badge-info" style="padding: 6px 12px; font-size: var(--font-size-xs);">
+          Rule Version: <strong>v2.4-PRODUCTION</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edge Case & Error Simulator Toolbar -->
+    <div class="alert-banner alert-warning" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <div>
+        <strong>Tester State Injector:</strong>
+        Toggle specific scenarios to preview explicit error messaging and manual review flows.
+      </div>
+      <div style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-2);">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="simulateScenario('APPROVED')">Load Prime Borrower</button>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="simulateScenario('DTI_REJECT')">Inject DTI &gt; 43% Rejection</button>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="simulateScenario('BORDERLINE')">Inject Borderline Manual Review</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="simulateScenario('HTTP_503')">Inject HTTP 503 (No Active Rule)</button>
+      </div>
+    </div>
+
+    <!-- HTTP 503 Alert (Hidden by default) -->
+    <div id="alert-503-container" class="alert-banner alert-error" style="display: none;" role="alert">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+      <div>
+        <strong>HTTP 503 Service Unavailable: No Active Decision Rule Published.</strong>
+        <p style="margin-top: 4px;">Evaluation aborted. The deterministic rule engine requires exactly one ACTIVE rule configuration. Please inspect <a href="admin-rules.html" style="color: inherit; text-decoration: underline;">Admin Rule Management</a>.</p>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- Form Wizard Column -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" style="font-size: var(--font-size-xl);">Applicant Financial Inputs</h2>
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Step 1 of 1 &bull; Instant Evaluation</span>
+        </div>
+
+        <form id="loan-application-form" onsubmit="event.preventDefault(); evaluateLoanApplication();">
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="app-first-name" class="form-label">First Name</label>
+              <input type="text" id="app-first-name" class="form-control" value="Jonathan" required>
+            </div>
+            <div class="form-group">
+              <label for="app-last-name" class="form-label">Last Name</label>
+              <input type="text" id="app-last-name" class="form-control" value="Reynolds" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="app-ssn" class="form-label">Social Security Number (Encrypted Token)</label>
+            <input type="text" id="app-ssn" class="form-control" value="***-**-4912" required>
+          </div>
+
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="app-monthly-income" class="form-label">Gross Monthly Income ($)</label>
+              <input type="number" id="app-monthly-income" class="form-control" value="8500" min="1000" step="50" required oninput="calculateLiveDTI()">
+            </div>
+            <div class="form-group">
+              <label for="app-monthly-debt" class="form-label">Monthly Debt Obligations ($)</label>
+              <input type="number" id="app-monthly-debt" class="form-control" value="1800" min="0" step="25" required oninput="calculateLiveDTI()">
+            </div>
+          </div>
+
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="app-loan-amount" class="form-label">Requested Loan Amount ($)</label>
+              <input type="number" id="app-loan-amount" class="form-control" value="25000" min="2000" max="100000" step="500" required>
+            </div>
+
+            <!-- : Loan term selections constrained to: 12, 24, 36, 48, 60 months -->
+            <div class="form-group">
+              <label for="app-loan-term" class="form-label">
+                Loan Term (Months)
+                <span style="font-size: var(--font-size-xs); color: var(--color-brand-blue); font-weight: normal;"></span>
+              </label>
+              <select id="app-loan-term" class="form-control form-select" required>
+                <option value="12">12 Months (1 Year)</option>
+                <option value="24">24 Months (2 Years)</option>
+                <option value="36" selected>36 Months (3 Years)</option>
+                <option value="48">48 Months (4 Years)</option>
+                <option value="60">60 Months (5 Years)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Credit check provider simulation (ASSUMPTION-002) -->
+          <div class="form-group">
+            <label for="app-credit-score" class="form-label">
+              Mock Credit Check Bureau Score (ASSUMPTION-002)
+            </label>
+            <div style="display: flex; gap: var(--spacing-3); align-items: center;">
+              <input type="range" id="app-credit-score" min="500" max="850" value="742" class="form-control" style="flex: 1;" oninput="document.getElementById('score-display').textContent = this.value; calculateLiveDTI();">
+              <span id="score-display" style="font-weight: bold; font-family: var(--font-family-mono); font-size: var(--font-size-lg); width: 45px; text-align: right;">742</span>
+            </div>
+          </div>
+
+          <div style="background: var(--color-surface-muted); padding: var(--spacing-3); border-radius: var(--radius-md); margin-bottom: var(--spacing-4);">
+            <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); margin-bottom: 4px;">
+              <span>Estimated Real-Time DTI:</span>
+              <strong id="live-dti-display" style="font-family: var(--font-family-mono); color: var(--color-brand-blue);">21.18%</strong>
+            </div>
+            <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+              Fixed-point Decimal arithmetic: Debt ($1,800) / Income ($8,500) &times; 100%.
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-eval" class="btn btn-primary btn-lg" style="width: 100%;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            Execute Real-Time Evaluation (&lt; 1.5s)
+          </button>
+        </form>
+      </div>
+
+      <!-- Decision Result Card Column -->
+      <div>
+        <div id="decision-result-card" class="decision-card approved" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--spacing-4);">
+            <div>
+              <span class="badge badge-approved" id="decision-badge">AUTOMATED APPROVAL</span>
+              <h2 id="decision-title" style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); margin-top: var(--spacing-2);">
+                Loan Offer Guaranteed
+              </h2>
+              <p id="decision-subtitle" style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                Evaluated against Rule Version v2.4 in <strong>420 ms</strong> (SLA &lt;1500ms).
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); display: block;">Decision Checksum</span>
+              <span id="decision-checksum" class="checksum-pill">sha256:7f4a...91ce</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4); margin: var(--spacing-6) 0; background: var(--color-surface-muted); padding: var(--spacing-4); border-radius: var(--radius-lg);">
+            <div>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Approved APR</span>
+              <div id="result-apr" style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-success-700);">
+                6.85%
+              </div>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Fixed Rate &bull; 36 Mos</span>
+            </div>
+            <div>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Calculated DTI</span>
+              <div id="result-dti" style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                21.18%
+              </div>
+              <span style="font-size: var(--font-size-xs); color: var(--color-success-600);">&check; Within Threshold (&le; 35%)</span>
+            </div>
+            <div>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Monthly Payment</span>
+              <div id="result-monthly" style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                $770.14 / mo
+              </div>
+            </div>
+            <div>
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Total Interest</span>
+              <div id="result-interest" style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                $2,725.04
+              </div>
+            </div>
+          </div>
+
+          <div id="decision-explanation" style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--spacing-6); border-left: 3px solid var(--color-success-500); padding-left: var(--spacing-3);">
+            <strong>Rule Path Trace [RULE-NODE-402]:</strong> Credit Score &ge; 720 and DTI &le; 35% qualifies applicant for Tier-1 APR prime schedule. Deterministic checksum generated and signed.
+          </div>
+
+          <div style="display: flex; gap: var(--spacing-3);">
+            <button type="button" class="btn btn-primary" style="flex: 1;" onclick="alert('Loan offer accepted! e-Signature packet generated.');">
+              Accept Loan Offer &amp; e-Sign
+            </button>
+            <a href="application-details.html" class="btn btn-secondary">
+              View Audit Trace
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Automatic Loan Approval System (ALAS) Web SPA</strong> &bull; Variant A
+        <div style="margin-top: 4px; color: var(--color-primary-500);">
+          Traceability: ARCH-11867 / ARCH-11879 &bull; WCAG 2.1 Level AA Compliant
+        </div>
+      </div>
+      <div style="display: flex; gap: var(--spacing-4);">
+        <a href="applicant-dashboard.html" style="color: inherit; text-decoration: none;">Dashboard</a>
+        <a href="application-wizard.html" style="color: inherit; text-decoration: none;">Wizard</a>
+        <a href="admin-rules.html" style="color: inherit; text-decoration: none;">Rules</a>
+        <a href="admin-audit-logs.html" style="color: inherit; text-decoration: none;">Audit Logs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function calculateLiveDTI() {
+      const income = parseFloat(document.getElementById('app-monthly-income').value) || 1;
+      const debt = parseFloat(document.getElementById('app-monthly-debt').value) || 0;
+      const dti = ((debt / income) * 100).toFixed(2);
+      const display = document.getElementById('live-dti-display');
+      display.textContent = dti + '%';
+
+      if (dti > 43.0) {
+        display.style.color = 'var(--color-danger-600)';
+      } else if (dti > 35.0) {
+        display.style.color = 'var(--color-warning-600)';
+      } else {
+        display.style.color = 'var(--color-brand-blue)';
+      }
+    }
+
+    function evaluateLoanApplication() {
+      const income = parseFloat(document.getElementById('app-monthly-income').value) || 1;
+      const debt = parseFloat(document.getElementById('app-monthly-debt').value) || 0;
+      const score = parseInt(document.getElementById('app-credit-score').value, 10);
+      const dti = parseFloat(((debt / income) * 100).toFixed(2));
+
+      const card = document.getElementById('decision-result-card');
+      const badge = document.getElementById('decision-badge');
+      const title = document.getElementById('decision-title');
+      const subtitle = document.getElementById('decision-subtitle');
+      const aprDisplay = document.getElementById('result-apr');
+      const dtiDisplay = document.getElementById('result-dti');
+      const checksumDisplay = document.getElementById('decision-checksum');
+      const explanation = document.getElementById('decision-explanation');
+
+      dtiDisplay.textContent = dti + '%';
+
+      if (dti > 43.0) {
+        card.className = 'decision-card rejected';
+        badge.className = 'badge badge-rejected';
+        badge.textContent = 'AUTOMATED REJECTION';
+        title.textContent = 'Loan Application Declined';
+        subtitle.textContent = 'Evaluated in 320 ms &bull; Hard Policy Ceiling Exceeded';
+        aprDisplay.textContent = 'DECLINED';
+        aprDisplay.style.color = 'var(--color-danger-600)';
+        checksumDisplay.textContent = 'sha256:dti_reject_88a1b9';
+        explanation.style.borderColor = 'var(--color-danger-500)';
+        explanation.textContent = '<strong>Policy Violation [RULE-DTI-HARD-MAX]:</strong> DTI ratio (' + dti + '%) exceeds maximum threshold of 43.0%.';
+      } else if (dti > 35.0 || (score >= 620 && score < 680)) {
+        card.className = 'decision-card review';
+        badge.className = 'badge badge-review';
+        badge.textContent = 'FLAGGED FOR MANUAL REVIEW';
+        title.textContent = 'Underwriter Referral Required';
+        subtitle.textContent = 'Evaluated in 410 ms &bull; Borderline Credit Tier';
+        aprDisplay.textContent = 'TBD (7.99% - 11.25%)';
+        aprDisplay.style.color = 'var(--color-warning-800)';
+        checksumDisplay.textContent = 'sha256:review_b412e3';
+        explanation.style.borderColor = 'var(--color-warning-500)';
+        explanation.textContent = '<strong>Referral Trigger [RULE-REVIEW-BORDERLINE]:</strong> DTI of ' + dti + '% and score of ' + score + ' within borderline band. Dispatched to Underwriter queue.';
+      } else if (score < 620) {
+        card.className = 'decision-card rejected';
+        badge.className = 'badge badge-rejected';
+        badge.textContent = 'AUTOMATED REJECTION';
+        title.textContent = 'Credit Score Below Minimum';
+        subtitle.textContent = 'Evaluated in 350 ms &bull; Minimum Bureau Score Invariant';
+        aprDisplay.textContent = 'DECLINED';
+        aprDisplay.style.color = 'var(--color-danger-600)';
+        checksumDisplay.textContent = 'sha256:subprime_reject_31';
+        explanation.style.borderColor = 'var(--color-danger-500)';
+        explanation.textContent = '<strong>Policy Violation [RULE-MIN-CREDIT]:</strong> Bureau score ' + score + ' falls below required cutoff of 620.';
+      } else {
+        card.className = 'decision-card approved';
+        badge.className = 'badge badge-approved';
+        badge.textContent = 'AUTOMATED APPROVAL';
+        title.textContent = 'Loan Offer Guaranteed';
+        subtitle.textContent = 'Evaluated in 420 ms &bull; Rule Version v2.4-PRODUCTION';
+        aprDisplay.textContent = '6.85%';
+        aprDisplay.style.color = 'var(--color-success-700)';
+        checksumDisplay.textContent = 'sha256:7f4a2109bca1';
+        explanation.style.borderColor = 'var(--color-success-500)';
+        explanation.textContent = '<strong>Rule Path Trace [RULE-NODE-402]:</strong> Credit Score ' + score + ' and DTI ' + dti + '% qualifies for Tier-1 APR prime schedule. Deterministic checksum verified.';
+      }
+    }
+
+    function simulateScenario(scenario) {
+      const alert503 = document.getElementById('alert-503-container');
+      alert503.style.display = 'none';
+
+      if (scenario === 'APPROVED') {
+        document.getElementById('app-monthly-income').value = '8500';
+        document.getElementById('app-monthly-debt').value = '1800';
+        document.getElementById('app-credit-score').value = '742';
+        document.getElementById('score-display').textContent = '742';
+        calculateLiveDTI();
+        evaluateLoanApplication();
+      } else if (scenario === 'DTI_REJECT') {
+        document.getElementById('app-monthly-income').value = '5000';
+        document.getElementById('app-monthly-debt').value = '2400';
+        document.getElementById('app-credit-score').value = '710';
+        document.getElementById('score-display').textContent = '710';
+        calculateLiveDTI();
+        evaluateLoanApplication();
+      } else if (scenario === 'BORDERLINE') {
+        document.getElementById('app-monthly-income').value = '6000';
+        document.getElementById('app-monthly-debt').value = '2250';
+        document.getElementById('app-credit-score').value = '660';
+        document.getElementById('score-display').textContent = '660';
+        calculateLiveDTI();
+        evaluateLoanApplication();
+      } else if (scenario === 'HTTP_503') {
+        alert503.style.display = 'flex';
+        alert503.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    calculateLiveDTI();
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
