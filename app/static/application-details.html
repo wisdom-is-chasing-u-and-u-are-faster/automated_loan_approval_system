@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALAS - Loan Application Details &amp; Audit Trace (/applicant/applications/:id)</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <!-- WCAG 2.1 AA Skip Navigation -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="applicant-dashboard.html" class="brand-container" aria-label="ALAS Home">
+        <div class="brand-logo-mark">A</div>
+        <div class="brand-title">
+          ALAS <span class="brand-subtitle">v2.4-deterministic</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Application Navigation">
+        <a href="applicant-dashboard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard
+        </a>
+        <a href="application-wizard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          New Loan
+        </a>
+        <a href="admin-rules.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Decision Rules
+        </a>
+        <a href="admin-audit-logs.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Audit &amp; Replay
+        </a>
+      </nav>
+
+      <div class="header-user-profile">
+        <div class="user-badge" title="Authenticated with OIDC PKCE">
+          <span class="user-role-indicator" aria-hidden="true"></span>
+          <span>admin.sarah@apexcredit.com</span>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm" style="color: white; border-color: var(--color-primary-700);">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container">
+    <div class="page-header">
+      <div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+          <h1 class="page-header-title">Application Details: APP-2025-0819</h1>
+          <span class="badge badge-approved">APPROVED</span>
+        </div>
+        <p class="page-header-description">
+ Immutable snapshot evaluated on 2025-02-18 14:22:01 UTC &bull; Evaluator: ALAS Decision Core Engine v2.4
+ </p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn btn-secondary" onclick="alert('Exporting compliance package with SHA-256 seal.');">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Export Compliance PDF
+        </button>
+        <a href="applicant-dashboard.html" class="btn btn-outline">&larr; Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- Left Column: Borrower Financial Profile -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" style="font-size: var(--font-size-xl);">Borrower Telemetry &amp; Financials</h2>
+          <span class="checksum-pill">ID: 8812-4019-22</span>
+        </div>
+
+        <table id="jtc-table-1" style="width: 100%; font-size: var(--font-size-sm); border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Applicant Legal Name</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">Marcus Aurelius Vance</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Gross Monthly Income</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">$9,200.00</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Monthly Debt Burden</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">$2,612.80</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Calculated DTI Ratio</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-bold); color: var(--color-success-700);">28.40%</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Bureau Credit Score</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-bold);">745 (Experian Auto v8)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Requested Loan Principal</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">$35,000.00</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: var(--color-text-secondary);">Selected Term</td>
+            <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">36 Months</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Right Column: Deterministic Audit Trace & Checksum -->
+      <div class="card" style="background: var(--color-primary-900); color: var(--color-text-inverse);">
+        <div class="card-header" style="border-color: var(--color-primary-800);">
+          <h2 class="card-title" style="color: white; font-size: var(--font-size-xl);">
+            <svg width="20" height="20" fill="none" stroke="var(--color-accent-cyan)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            Deterministic Audit Trace
+          </h2>
+          <span class="badge badge-verified" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">PARITY VERIFIED</span>
+        </div>
+
+        <div style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1.8; color: var(--color-primary-100);">
+          <div style="margin-bottom: var(--spacing-2); color: var(--color-accent-cyan);">
+            // EXECUTION CONTEXT
+          </div>
+          <div>RULE_VERSION: &quot;2.4.0-prod&quot;</div>
+          <div>RULE_SET_HASH: &quot;0x8a92b412e87311df9012a4c11&quot;</div>
+          <div>TIMESTAMP_UTC: &quot;2025-02-18T14:22:01.842Z&quot;</div>
+          <div>EVALUATION_TIME_MS: 380</div>
+          <br>
+          <div style="color: var(--color-accent-cyan);">// EVALUATION PATHWAY</div>
+          <div>[01] INPUT_SANITY_CHECK: PASS</div>
+          <div>[02] DTI_DECIMAL_ROUNDING: 2612.80 / 9200.00 = 0.28400 (ROUND_HALF_UP)</div>
+          <div>[03] DTI_THRESHOLD_CHECK: 0.2840 &lt;= 0.3500 -&gt; PASS</div>
+          <div>[04] CREDIT_TIER_ROUTING: 745 in [720..850] -&gt; TIER_A_PRIME</div>
+          <div>[05] APR_ASSIGNMENT: BASE_RATE(5.25%) + SPREAD(2.00%) = 7.25%</div>
+          <div>[06] OUTCOME: APPROVED</div>
+          <br>
+          <div style="color: var(--color-accent-cyan);">// CRYPTOGRAPHIC CHECKSUM (SHA-256)</div>
+          <div style="background: var(--color-primary-800); padding: 8px; border-radius: var(--radius-sm); word-break: break-all; color: #f1f5f9;">
+            c9f28a9b412e0315aa678120e318491209bca1087192a2918bb12401922c0192
+          </div>
+        </div>
+
+        <div style="margin-top: var(--spacing-6); display: flex; gap: var(--spacing-3);">
+          <a href="admin-audit-logs.html" class="btn btn-secondary btn-sm" style="background: var(--color-primary-800); color: white; border-color: var(--color-primary-700);">
+ Replay in Audit Console
+ </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Automatic Loan Approval System (ALAS) Web SPA</strong> &bull; Variant A
+        <div style="margin-top: 4px; color: var(--color-primary-500);">
+          Traceability: ARCH-11867 / ARCH-11879 &bull; WCAG 2.1 Level AA Compliant
+        </div>
+      </div>
+      <div style="display: flex; gap: var(--spacing-4);">
+        <a href="applicant-dashboard.html" style="color: inherit; text-decoration: none;">Dashboard</a>
+        <a href="application-wizard.html" style="color: inherit; text-decoration: none;">Wizard</a>
+        <a href="admin-rules.html" style="color: inherit; text-decoration: none;">Rules</a>
+        <a href="admin-audit-logs.html" style="color: inherit; text-decoration: none;">Audit Logs</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

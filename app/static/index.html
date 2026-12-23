@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALAS Web SPA - Automatic Loan Approval System</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <style>
+    /* Inlined preview enhancements */
+    .preview-nav-bar {
+      background: var(--color-primary-800);
+      padding: var(--spacing-2) var(--spacing-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--color-text-inverse);
+      font-size: var(--font-size-xs);
+      border-bottom: 1px solid var(--color-primary-700);
+    }
+    .preview-nav-links {
+      display: flex;
+      gap: var(--spacing-2);
+      flex-wrap: wrap;
+    }
+    .preview-chip {
+      background: var(--color-primary-900);
+      color: var(--color-primary-100);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: var(--font-weight-medium);
+      transition: background var(--transition-fast);
+      border: 1px solid var(--color-primary-700);
+    }
+    .preview-chip:hover, .preview-chip:focus {
+      background: var(--color-brand-blue);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- WCAG 2.1 AA Skip Navigation -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Top Preview Switcher Bar -->
+  <aside class="preview-nav-bar" aria-label="Screen Preview Navigation">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></span>
+      <strong>ALAS Variant-A Interactive Preview</strong>
+      <span style="color: var(--color-primary-500);">| ARCH-11867 / ARCH-11879</span>
+    </div>
+    <div class="preview-nav-links">
+      <span style="color: var(--color-primary-500); margin-right: 4px;">Jump to Screen:</span>
+      <a href="#screen-login" class="preview-chip">1. Login (/login)</a>
+      <a href="#screen-applicant-dashboard" class="preview-chip">2. Dashboard (/applicant/applications)</a>
+      <a href="#screen-application-wizard" class="preview-chip">3. Wizard (/applicant/applications/new)</a>
+      <a href="#screen-application-details" class="preview-chip">4. Details (/applicant/applications/:id)</a>
+      <a href="#screen-admin-rules" class="preview-chip">5. Admin Rules (/admin/rules)</a>
+      <a href="#screen-admin-audit-logs" class="preview-chip">6. Audit Logs (/admin/audit-logs)</a>
+    </div>
+  </aside>
+
+  <!-- Main Application Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#screen-applicant-dashboard" class="brand-container" aria-label="ALAS Home">
+        <div class="brand-logo-mark">A</div>
+        <div class="brand-title">
+          ALAS <span class="brand-subtitle">v2.4-deterministic</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Application Navigation">
+        <a href="#screen-applicant-dashboard" class="nav-item active" id="nav-dashboard">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard
+        </a>
+        <a href="#screen-application-wizard" class="nav-item" id="nav-wizard">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          New Loan
+        </a>
+        <a href="#screen-admin-rules" class="nav-item" id="nav-rules">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Decision Rules
+        </a>
+        <a href="#screen-admin-audit-logs" class="nav-item" id="nav-audit">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Audit & Replay
+        </a>
+      </nav>
+
+      <div class="header-user-profile">
+        <div class="user-badge" title="Authenticated with OIDC PKCE">
+          <span class="user-role-indicator" aria-hidden="true"></span>
+          <span>admin.sarah@apexcredit.com</span>
+          <span class="badge badge-info" style="font-size: 10px; padding: 1px 4px;">ADMIN (MFA)</span>
+        </div>
+        <a href="#screen-login" class="btn btn-outline btn-sm" style="color: white; border-color: var(--color-primary-700);">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container">
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 1: LOGIN & ROLE CHECK (/login) -->
+    <!-- ========================================================================= -->
+    <section id="screen-login" class="preview-screen-section" aria-labelledby="screen-1-title">
+      <div class="screen-marker-banner">
+        <span>SCREEN 1: LOGIN & ROLE CHECK (/login)</span>
+        <span>TRACE: , , ASSUMPTION-001</span>
+      </div>
+
+      <div style="max-width: 460px; margin: 0 auto; padding: var(--spacing-8) 0;">
+        <div class="card" style="box-shadow: var(--shadow-xl); border-top: 4px solid var(--color-brand-blue);">
+          <div style="text-align: center; margin-bottom: var(--spacing-6);">
+            <div class="brand-logo-mark" style="width: 48px; height: 48px; font-size: var(--font-size-2xl); margin: 0 auto var(--spacing-3);">A</div>
+            <h1 id="screen-1-title" style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); letter-spacing: -0.025em;">ALAS Single Sign-On</h1>
+            <p class="card-subtitle" style="margin-top: var(--spacing-1);">OIDC PKCE Authenticated Enterprise Gateway</p>
+          </div>
+
+          <div class="alert-banner alert-info" style="font-size: var(--font-size-xs);">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div>
+              <strong>Security Protocol Active:</strong> OIDC Authorization Code Flow with PKCE (RFC 7636). Role claims dictate applicant/underwriter permissions.
+            </div>
+          </div>
+
+          <form id="login-form" onsubmit="event.preventDefault(); alert('OIDC PKCE Token Handshake Simulated successfully! Routing to /applicant/applications.'); location.href='#screen-applicant-dashboard';">
+            <div class="form-group">
+              <label for="login-username" class="form-label">Corporate Identifier / Email</label>
+              <input type="email" id="login-username" class="form-control" value="sarah.lin@apexcredit.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password" class="form-label">Password</label>
+              <input type="password" id="login-password" class="form-control" value="••••••••••••••••" required>
+            </div>
+
+            <div class="form-group">
+              <label for="login-role" class="form-label">Role Claim Target</label>
+              <select id="login-role" class="form-control form-select">
+                <option value="ADMIN">System Administrator (MFA Required)</option>
+                <option value="APPLICANT">Borrower / Applicant</option>
+                <option value="UNDERWRITER">Senior Loan Underwriter</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="background: var(--color-surface-muted); padding: var(--spacing-3); border-radius: var(--radius-md); border: 1px dashed var(--color-border-strong);">
+              <label for="mfa-code" class="form-label" style="display: flex; justify-content: space-between;">
+                <span>Admin MFA Verification Code (TOTP)</span>
+                
+              </label>
+              <input type="text" id="mfa-code" class="form-control" placeholder="6-digit authenticator code (e.g. 849201)" value="849201" maxlength="6" style="letter-spacing: 0.25em; font-weight: bold; font-family: var(--font-family-mono);">
+              <div class="form-hint">Time-based one-time password mandatory for rule publishing.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--spacing-2);">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+              Authenticate with OIDC PKCE
+            </button>
+          </form>
+
+          <div style="margin-top: var(--spacing-4); text-align: center; font-size: var(--font-size-xs); color: var(--color-text-muted);">
+            Compliant with FIPS 140-2 &amp; SOC2 Type II Data Isolation
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 2: APPLICANT DASHBOARD (/applicant/applications) -->
+    <!-- ========================================================================= -->
+    <section id="screen-applicant-dashboard" class="preview-screen-section" aria-labelledby="screen-2-title">
+      <div class="screen-marker-banner">
+        <span>SCREEN 2: APPLICANT DASHBOARD (/applicant/applications)</span>
+        <span>TRACE: , </span>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h2 id="screen-2-title" class="page-header-title">
+            Loan Applications Overview
+          </h2>
+          <p class="page-header-description">
+            Monitor real-time decisioning outcomes, audit checksums, and pending underwriters reviews.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <a href="#screen-application-wizard" class="btn btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            New Loan Application
+          </a>
+        </div>
+      </div>
+
+      <!-- Metrics Summary -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Total Applications</span>
+          <span class="metric-value">1,428</span>
+          <div class="metric-trend positive">
+            <span>&uarr; 12.4%</span>
+            <span>vs previous 30 days</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Automated Approval Rate</span>
+          <span class="metric-value" style="color: var(--color-success-600);">76.2%</span>
+          <div class="metric-trend positive">
+            <span>Deterministic Rule v2.4</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Manual Review Backlog</span>
+          <span class="metric-value" style="color: var(--color-warning-600);">18</span>
+          <div class="metric-trend neutral">
+            <span>Median SLA: 4.2 hours</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Avg Real-Time Latency</span>
+          <span class="metric-value">840 ms</span>
+          <div class="metric-trend positive">
+            <span>Sub-1.5s SLA Compliant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applications Data Table -->
+      <div class="table-container">
+        <div style="padding: var(--spacing-4); border-bottom: 1px solid var(--color-border-subtle); display: flex; justify-content: space-between; align-items: center; background: white;">
+          <h3 style="font-size: var(--font-size-base); font-weight: var(--font-weight-semibold);">Recent In-Flight &amp; Decided Loans</h3>
+          <div style="display: flex; gap: var(--spacing-2);">
+            <input type="text" class="form-control" placeholder="Search Application ID, SSN..." style="width: 240px; padding: 4px 8px; font-size: var(--font-size-xs);">
+            <select class="form-control form-select" style="width: 140px; padding: 4px 8px; font-size: var(--font-size-xs);">
+              <option>All Statuses</option>
+              <option>APPROVED</option>
+              <option>MANUAL_REVIEW</option>
+              <option>REJECTED</option>
+            </select>
+          </div>
+        </div>
+
+        <table id="jtc-table-1" class="data-table" aria-label="Loan Applications Table">
+          <thead>
+            <tr>
+              <th scope="col">Application ID</th>
+              <th scope="col">Applicant Name</th>
+              <th scope="col">Requested Amount</th>
+              <th scope="col">Term</th>
+              <th scope="col">DTI Ratio</th>
+              <th scope="col">Credit Tier</th>
+              <th scope="col">Decision Status</th>
+              <th scope="col">Audit Hash</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jtc-tbody-1">
+            <tr>
+              <td><strong style="font-family: var(--font-family-mono);">APP-2025-0819</strong></td>
+              <td>Marcus Vance</td>
+              <td>$35,000.00</td>
+              <td>36 mos</td>
+              <td>28.4%</td>
+              <td>Tier A (745)</td>
+              <td><span class="badge badge-approved">APPROVED (7.25% APR)</span></td>
+              <td><code class="checksum-pill">c9f2...a108</code></td>
+              <td>
+                <a href="#screen-application-details" class="btn btn-secondary btn-sm" title="View deterministic audit trace">View Details</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-family-mono);">APP-2025-0820</strong></td>
+              <td>Elena Rostova</td>
+              <td>$50,000.00</td>
+              <td>60 mos</td>
+              <td>39.1%</td>
+              <td>Tier B (672)</td>
+              <td><span class="badge badge-review">MANUAL REVIEW</span></td>
+              <td><code class="checksum-pill">b412...e399</code></td>
+              <td>
+                <a href="#screen-application-details" class="btn btn-secondary btn-sm">Audit Trace</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-family-mono);">APP-2025-0821</strong></td>
+              <td>David K. Chen</td>
+              <td>$18,500.00</td>
+              <td>24 mos</td>
+              <td>47.8%</td>
+              <td>Tier C (610)</td>
+              <td><span class="badge badge-rejected">REJECTED (DTI &gt; 43%)</span></td>
+              <td><code class="checksum-pill">88a1...55c2</code></td>
+              <td>
+                <a href="#screen-application-details" class="btn btn-secondary btn-sm">Audit Trace</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-family-mono);">APP-2025-0822</strong></td>
+              <td>Samantha Sterling</td>
+              <td>$42,000.00</td>
+              <td>48 mos</td>
+              <td>22.1%</td>
+              <td>Tier A (780)</td>
+              <td><span class="badge badge-approved">APPROVED (6.49% APR)</span></td>
+              <td><code class="checksum-pill">54d3...ff19</code></td>
+              <td>
+                <a href="#screen-application-details" class="btn btn-secondary btn-sm">View Details</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 3: LOAN APPLICATION WIZARD (/applicant/applications/new) -->
+    <!-- -->
+    <!-- ========================================================================= -->
+    <section id="screen-application-wizard" class="preview-screen-section" aria-labelledby="screen-3-title">
+      <div class="screen-marker-banner">
+        <span>SCREEN 3: LOAN APPLICATION WIZARD &amp; REAL-TIME DECISIONING (/applicant/applications/new)</span>
+        <span>TRACE: , , , , </span>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h2 id="screen-3-title" class="page-header-title">
+            Loan Application Wizard
+          </h2>
+          <p class="page-header-description">
+            Submit applicant financial telemetry for sub-1.5s real-time deterministic decision-table evaluation.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <div class="badge badge-info" style="padding: 6px 12px; font-size: var(--font-size-xs);">
+            Rule Version: <strong>v2.4-PRODUCTION</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edge Case & Error Simulator Toolbar -->
+      <div class="alert-banner alert-warning" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div>
+          <strong>Tester State Injector:</strong>
+          Toggle specific scenarios to preview explicit error messaging and manual review flows.
+        </div>
+        <div style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-2);">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="simulateScenario('APPROVED')">Load Prime Borrower</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="simulateScenario('DTI_REJECT')">Inject DTI &gt; 43% Rejection</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="simulateScenario('BORDERLINE')">Inject Borderline Manual Review</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="simulateScenario('HTTP_503')">Inject HTTP 503 (No Active Rule)</button>
+        </div>
+      </div>
+
+      <!-- HTTP 503 No Active Rule Alert (Hidden by default, shown when injected) -->
+      <div id="alert-503-container" class="alert-banner alert-error" style="display: none;" role="alert">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <div>
+          <strong>HTTP 503 Service Unavailable: No Active Decision Rule Published.</strong>
+          <p style="margin-top: 4px;">Evaluation aborted. The deterministic rule engine requires exactly one ACTIVE rule configuration. Please contact an administrator or inspect <a href="#screen-admin-rules" style="color: inherit; text-decoration: underline;">Admin Rule Management</a>.</p>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Form Wizard Column -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Applicant Financial Inputs</h3>
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Step 1 of 1 &bull; Instant Evaluation</span>
+          </div>
+
+          <form id="loan-application-form" onsubmit="event.preventDefault(); evaluateLoanApplication();">
+            <div class="grid-2col" style="gap: var(--spacing-3);">
+              <div class="form-group">
+                <label for="app-first-name" class="form-label">First Name</label>
+                <input type="text" id="app-first-name" class="form-control" value="Jonathan" required>
+              </div>
+              <div class="form-group">
+                <label for="app-last-name" class="form-label">Last Name</label>
+                <input type="text" id="app-last-name" class="form-control" value="Reynolds" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="app-ssn" class="form-label">Social Security Number (Encrypted Token)</label>
+              <input type="text" id="app-ssn" class="form-control" value="***-**-4912" required>
+            </div>
+
+            <div class="grid-2col" style="gap: var(--spacing-3);">
+              <div class="form-group">
+                <label for="app-monthly-income" class="form-label">Gross Monthly Income ($)</label>
+                <input type="number" id="app-monthly-income" class="form-control" value="8500" min="1000" step="50" required oninput="calculateLiveDTI()">
+              </div>
+              <div class="form-group">
+                <label for="app-monthly-debt" class="form-label">Monthly Debt Obligations ($)</label>
+                <input type="number" id="app-monthly-debt" class="form-control" value="1800" min="0" step="25" required oninput="calculateLiveDTI()">
+              </div>
+            </div>
+
+            <div class="grid-2col" style="gap: var(--spacing-3);">
+              <div class="form-group">
+                <label for="app-loan-amount" class="form-label">Requested Loan Amount ($)</label>
+                <input type="number" id="app-loan-amount" class="form-control" value="25000" min="2000" max="100000" step="500" required>
+              </div>
+
+              <!-- : Loan term selections constrained to: 12, 24, 36, 48, 60 months -->
+              <div class="form-group">
+                <label for="app-loan-term" class="form-label">
+                  Loan Term (Months)
+                  <span style="font-size: var(--font-size-xs); color: var(--color-brand-blue); font-weight: normal;"></span>
+                </label>
+                <select id="app-loan-term" class="form-control form-select" required>
+                  <option value="12">12 Months (1 Year)</option>
+                  <option value="24">24 Months (2 Years)</option>
+                  <option value="36" selected>36 Months (3 Years)</option>
+                  <option value="48">48 Months (4 Years)</option>
+                  <option value="60">60 Months (5 Years)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Credit check provider simulation (ASSUMPTION-002) -->
+            <div class="form-group">
+              <label for="app-credit-score" class="form-label">
+                Mock Credit Check Bureau Score (ASSUMPTION-002)
+              </label>
+              <div style="display: flex; gap: var(--spacing-3); align-items: center;">
+                <input type="range" id="app-credit-score" min="500" max="850" value="742" class="form-control" style="flex: 1;" oninput="document.getElementById('score-display').textContent = this.value; calculateLiveDTI();">
+                <span id="score-display" style="font-weight: bold; font-family: var(--font-family-mono); font-size: var(--font-size-lg); width: 45px; text-align: right;">742</span>
+              </div>
+              <div class="form-hint">Simulates automated bureau pull during rule engine input payload synthesis.</div>
+            </div>
+
+            <div style="background: var(--color-surface-muted); padding: var(--spacing-3); border-radius: var(--radius-md); margin-bottom: var(--spacing-4);">
+              <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); margin-bottom: 4px;">
+                <span>Estimated Real-Time DTI:</span>
+                <strong id="live-dti-display" style="font-family: var(--font-family-mono); color: var(--color-brand-blue);">21.18%</strong>
+              </div>
+              <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                Fixed-point Decimal arithmetic: Debt ($1,800) / Income ($8,500) &times; 100%.
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit-eval" class="btn btn-primary btn-lg" style="width: 100%;">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              Execute Real-Time Evaluation (&lt; 1.5s)
+            </button>
+          </form>
+        </div>
+
+        <!-- Decision Result Card Column -->
+        <div>
+          <div id="decision-result-card" class="decision-card approved" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--spacing-4);">
+              <div>
+                <span class="badge badge-approved" id="decision-badge">AUTOMATED APPROVAL</span>
+                <h3 id="decision-title" style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); margin-top: var(--spacing-2);">
+                  Loan Offer Guaranteed
+                </h3>
+                <p id="decision-subtitle" style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                  Evaluated against Rule Version v2.4 in <strong>420 ms</strong> (SLA &lt;1500ms).
+                </p>
+              </div>
+              <div style="text-align: right;">
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); display: block;">Decision Checksum</span>
+                <span id="decision-checksum" class="checksum-pill">sha256:7f4a...91ce</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4); margin: var(--spacing-6) 0; background: var(--color-surface-muted); padding: var(--spacing-4); border-radius: var(--radius-lg);">
+              <div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Approved APR</span>
+                <div id="result-apr" style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-success-700);">
+                  6.85%
+                </div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Fixed Rate &bull; 36 Mos</span>
+              </div>
+              <div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Calculated DTI</span>
+                <div id="result-dti" style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                  21.18%
+                </div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-success-600);">&check; Within Threshold (&le; 35%)</span>
+              </div>
+              <div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Monthly Payment</span>
+                <div id="result-monthly" style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                  $770.14 / mo
+                </div>
+              </div>
+              <div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase;">Total Interest</span>
+                <div id="result-interest" style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                  $2,725.04
+                </div>
+              </div>
+            </div>
+
+            <div id="decision-explanation" style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--spacing-6); border-left: 3px solid var(--color-success-500); padding-left: var(--spacing-3);">
+              <strong>Rule Path Trace [RULE-NODE-402]:</strong> Credit Score &ge; 720 and DTI &le; 35% qualifies applicant for Tier-1 APR prime schedule. Deterministic checksum generated and signed.
+            </div>
+
+            <div style="display: flex; gap: var(--spacing-3);">
+              <button type="button" class="btn btn-primary" style="flex: 1;" onclick="alert('Loan offer accepted! Binding agreement generated with checksum.');">
+                Accept Loan Offer &amp; e-Sign
+              </button>
+              <a href="#screen-application-details" class="btn btn-secondary">
+                View Audit Trace
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 4: APPLICATION DETAILS VIEW (/applicant/applications/:id) -->
+    <!-- ========================================================================= -->
+    <section id="screen-application-details" class="preview-screen-section" aria-labelledby="screen-4-title">
+      <div class="screen-marker-banner">
+        <span>SCREEN 4: APPLICATION DETAILS &amp; AUDIT TRACE (/applicant/applications/:id)</span>
+        <span>TRACE: , </span>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+            <h2 id="screen-4-title" class="page-header-title">
+              Application Details: APP-2025-0819
+            </h2>
+            <span class="badge badge-approved">APPROVED</span>
+          </div>
+          <p class="page-header-description">
+            Immutable snapshot evaluated on 2025-02-18 14:22:01 UTC &bull; Evaluator: ALAS Decision Core Engine v2.4
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" onclick="alert('Printing immutable tamper-evident PDF summary with SHA-256 stamp.');">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            Export Compliance PDF
+          </button>
+          <a href="#screen-applicant-dashboard" class="btn btn-outline">&larr; Back to Dashboard</a>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Left Column: Borrower Financial Profile -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Borrower Telemetry &amp; Financials</h3>
+            <span class="checksum-pill">ID: 8812-4019-22</span>
+          </div>
+
+          <table id="jtc-table-2" style="width: 100%; font-size: var(--font-size-sm); border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Applicant Legal Name</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">Marcus Aurelius Vance</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Gross Monthly Income</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">$9,200.00</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Monthly Debt Burden</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">$2,612.80</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Calculated DTI Ratio</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-bold); color: var(--color-success-700);">28.40%</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Bureau Credit Score</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-bold);">745 (Experian Auto v8)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Requested Loan Principal</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">$35,000.00</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 0; color: var(--color-text-secondary);">Selected Term</td>
+              <td style="padding: 10px 0; text-align: right; font-weight: var(--font-weight-semibold);">36 Months</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Right Column: Deterministic Audit Trace & Checksum -->
+        <div class="card" style="background: var(--color-primary-900); color: var(--color-text-inverse);">
+          <div class="card-header" style="border-color: var(--color-primary-800);">
+            <h3 class="card-title" style="color: white;">
+              <svg width="20" height="20" fill="none" stroke="var(--color-accent-cyan)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+              Deterministic Audit Trace
+            </h3>
+            <span class="badge badge-verified" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">PARITY VERIFIED</span>
+          </div>
+
+          <div style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1.8; color: var(--color-primary-100);">
+            <div style="margin-bottom: var(--spacing-2); color: var(--color-accent-cyan);">
+              // EXECUTION CONTEXT
+            </div>
+            <div>RULE_VERSION: &quot;2.4.0-prod&quot;</div>
+            <div>RULE_SET_HASH: &quot;0x8a92b412e87311df9012a4c11&quot;</div>
+            <div>TIMESTAMP_UTC: &quot;2025-02-18T14:22:01.842Z&quot;</div>
+            <div>EVALUATION_TIME_MS: 380</div>
+            <br>
+            <div style="color: var(--color-accent-cyan);">// EVALUATION PATHWAY</div>
+            <div>[01] INPUT_SANITY_CHECK: PASS</div>
+            <div>[02] DTI_DECIMAL_ROUNDING: 2612.80 / 9200.00 = 0.28400 (ROUND_HALF_UP)</div>
+            <div>[03] DTI_THRESHOLD_CHECK: 0.2840 &lt;= 0.3500 -&gt; PASS</div>
+            <div>[04] CREDIT_TIER_ROUTING: 745 in [720..850] -&gt; TIER_A_PRIME</div>
+            <div>[05] APR_ASSIGNMENT: BASE_RATE(5.25%) + SPREAD(2.00%) = 7.25%</div>
+            <div>[06] OUTCOME: APPROVED</div>
+            <br>
+            <div style="color: var(--color-accent-cyan);">// CRYPTOGRAPHIC CHECKSUM (SHA-256)</div>
+            <div style="background: var(--color-primary-800); padding: 8px; border-radius: var(--radius-sm); word-break: break-all; color: #f1f5f9;">
+              c9f28a9b412e0315aa678120e318491209bca1087192a2918bb12401922c0192
+            </div>
+          </div>
+
+          <div style="margin-top: var(--spacing-6); display: flex; gap: var(--spacing-3);">
+            <a href="#screen-admin-audit-logs" class="btn btn-secondary btn-sm" style="background: var(--color-primary-800); color: white; border-color: var(--color-primary-700);">
+ Replay in Audit Console
+ </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 5: ADMIN RULE MANAGEMENT & SIMULATOR (/admin/rules) -->
+    <!-- -->
+    <!-- ========================================================================= -->
+    <section id="screen-admin-rules" class="preview-screen-section" aria-labelledby="screen-5-title">
+      <div class="screen-marker-banner">
+        <span>SCREEN 5: ADMIN RULE MANAGEMENT &amp; SIMULATOR DRAWER (/admin/rules)</span>
+        <span>TRACE: , , </span>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h2 id="screen-5-title" class="page-header-title">
+            Decision Rule Table Configurations
+          </h2>
+          <p class="page-header-description">
+            Maintain deterministic credit tiering, DTI ceilings, and APR spread tables. Exactly one rule active at all times.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-secondary" onclick="toggleSimulatorDrawer(true)" aria-label="Open interactive dry-run simulator drawer">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+ Open Rule Simulator Drawer
+ </button>
+          <button type="button" class="btn btn-primary" onclick="openDraftRuleModal()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Create Draft Rule
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Active Constraint Banner -->
+      <div class="alert-banner alert-info">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <div>
+          <strong>Strict Invariant:</strong> Only a single decision rule version can be in an <code>ACTIVE</code> state simultaneously. Publishing a draft rule atomically transitions the current active version to <code>RETIRED</code>.
+        </div>
+      </div>
+
+      <!-- Rule Versions Table -->
+      <div class="table-container">
+        <table id="jtc-table-3" class="data-table" aria-label="Decision Table Rule Versions">
+          <thead>
+            <tr>
+              <th>Version ID</th>
+              <th>Status</th>
+              <th>DTI Max Ceiling</th>
+              <th>Min Credit Score</th>
+              <th>Base APR Schedule</th>
+              <th>Published At</th>
+              <th>Author</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jtc-tbody-2">
+            <tr style="background: var(--color-success-50);">
+              <td><strong style="font-family: var(--font-family-mono);">v2.4.0 (PROD)</strong></td>
+              <td><span class="badge badge-active">&bull; CURRENT ACTIVE</span></td>
+              <td>35.0% (Hard Max 43.0%)</td>
+              <td>620</td>
+              <td>Prime: 6.25% &bull; Near-Prime: 9.75%</td>
+              <td>2025-01-15 09:30 UTC</td>
+              <td>sarah.lin@apexcredit.com</td>
+              <td>
+                <button class="btn btn-secondary btn-sm" onclick="toggleSimulatorDrawer(true, 'v2.4.0')">Simulate</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-family-mono);">v2.5.0-rc1</strong></td>
+              <td><span class="badge badge-draft">&bull; DRAFT</span></td>
+              <td>38.0% (Hard Max 45.0%)</td>
+              <td>600</td>
+              <td>Prime: 5.95% &bull; Near-Prime: 8.95%</td>
+              <td>In Review</td>
+              <td>alex.kumar@apexcredit.com</td>
+              <td>
+                <div style="display: flex; gap: var(--spacing-2);">
+                  <button class="btn btn-primary btn-sm" onclick="openPublishConfirmModal('v2.5.0-rc1')">Publish (MFA)</button>
+                  <button class="btn btn-secondary btn-sm" onclick="toggleSimulatorDrawer(true, 'v2.5.0-rc1')">Dry Run</button>
+                </div>
+              </td>
+            </tr>
+            <tr style="opacity: 0.75;">
+              <td><strong style="font-family: var(--font-family-mono);">v2.3.2</strong></td>
+              <td><span class="badge badge-inactive">RETIRED</span></td>
+              <td>35.0% (Hard Max 40.0%)</td>
+              <td>640</td>
+              <td>Prime: 6.75% &bull; Near-Prime: 10.25%</td>
+              <td>2024-10-01 11:00 UTC</td>
+              <td>sarah.lin@apexcredit.com</td>
+              <td>
+                <button class="btn btn-outline btn-sm" onclick="toggleSimulatorDrawer(true, 'v2.3.2')">Replay</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 6: ADMIN IMMUTABLE AUDIT & REPLAY CONSOLE (/admin/audit-logs) -->
+    <!-- ========================================================================= -->
+    <section id="screen-admin-audit-logs" class="preview-screen-section" aria-labelledby="screen-6-title">
+      <div class="screen-marker-banner">
+        <span>SCREEN 6: ADMIN IMMUTABLE AUDIT &amp; REPLAY CONSOLE (/admin/audit-logs)</span>
+        <span>TRACE: </span>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h2 id="screen-6-title" class="page-header-title">
+            Immutable Audit &amp; Parity Replay Console
+          </h2>
+          <p class="page-header-description">
+            Cryptographic ledger of all deterministic evaluations. Replay past payloads against historical rule sets to verify bit-level output parity.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-success" onclick="runBulkParityAudit()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Verify Ledger Parity (100% Match)
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Replay Verification Chamber -->
+      <div class="card" style="margin-bottom: var(--spacing-6);">
+        <div class="card-header">
+          <h3 class="card-title">
+            <span>Deterministic Parity Replay Engine</span>
+          </h3>
+          <span class="badge badge-verified">SHA-256 BITWISE COMPARATOR READY</span>
+        </div>
+
+        <div class="grid-2col">
+          <div style="background: var(--color-surface-muted); padding: var(--spacing-4); border-radius: var(--radius-md);">
+            <h4 style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-2); color: var(--color-text-secondary);">Historical Stored Execution: APP-2025-0819</h4>
+            <div style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1.6;">
+              <div>EVAL_DATE: 2025-02-18 14:22:01 UTC</div>
+              <div>RULE_SET: v2.4.0 (0x8a92b412e87311df9012a4c11)</div>
+              <div>STORED_DTI: 28.40%</div>
+              <div>STORED_APR: 7.25%</div>
+              <div>STORED_OUTCOME: APPROVED</div>
+              <div style="margin-top: 6px;">STORED_CHECKSUM:</div>
+              <div style="background: white; padding: 4px 6px; border: 1px solid var(--color-border-strong); border-radius: 4px; color: var(--color-primary-900); font-weight: bold;">
+                c9f28a9b412e0315aa678120e318491209bca1087192a2918bb12401922c0192
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--color-success-50); border: 1px solid var(--color-success-100); padding: var(--spacing-4); border-radius: var(--radius-md);">
+            <h4 style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-2); color: var(--color-success-700);">Replay Verification Run (Just Executed)</h4>
+            <div style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1.6; color: var(--color-success-800);">
+              <div>REPLAY_TIMESTAMP: 2025-02-18 18:40:12 UTC</div>
+              <div>PINNED_RULE: v2.4.0 (0x8a92b412e87311df9012a4c11)</div>
+              <div>REPLAY_DTI: 28.40%</div>
+              <div>REPLAY_APR: 7.25%</div>
+              <div>REPLAY_OUTCOME: APPROVED</div>
+              <div style="margin-top: 6px;">REPLAY_COMPUTED_CHECKSUM:</div>
+              <div style="background: white; padding: 4px 6px; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 4px; color: var(--color-success-700); font-weight: bold;">
+                c9f28a9b412e0315aa678120e318491209bca1087192a2918bb12401922c0192
+              </div>
+            </div>
+            <div style="margin-top: var(--spacing-3); font-weight: var(--font-weight-bold); color: var(--color-success-700); display: flex; align-items: center; gap: 6px;">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              PARITY RESULT: 100% IDENTICAL (0 BYTE DRIFT)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ledger Table -->
+      <div class="table-container">
+        <table id="jtc-table-4" class="data-table" aria-label="Immutable Audit Ledger Logs">
+          <thead>
+            <tr>
+              <th>Execution ID</th>
+              <th>Application ID</th>
+              <th>Rule Version</th>
+              <th>Computed Outcome</th>
+              <th>APR</th>
+              <th>DTI</th>
+              <th>Execution Hash</th>
+              <th>Parity Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="jtc-tbody-3">
+            <tr>
+              <td><code>EX-990142</code></td>
+              <td><strong>APP-2025-0819</strong></td>
+              <td>v2.4.0</td>
+              <td><span class="badge badge-approved">APPROVED</span></td>
+              <td>7.25%</td>
+              <td>28.40%</td>
+              <td><code class="checksum-pill">c9f2...a108</code></td>
+              <td><span class="badge badge-verified">&check; VERIFIED</span></td>
+              <td><button class="btn btn-secondary btn-sm" onclick="verifyAuditReplay(\'EX-990142: Parity 100% confirmed.\');">Replay</button></td>
+            </tr>
+            <tr>
+              <td><code>EX-990143</code></td>
+              <td><strong>APP-2025-0820</strong></td>
+              <td>v2.4.0</td>
+              <td><span class="badge badge-review">MANUAL_REVIEW</span></td>
+              <td>TBD</td>
+              <td>39.10%</td>
+              <td><code class="checksum-pill">b412...e399</code></td>
+              <td><span class="badge badge-verified">&check; VERIFIED</span></td>
+              <td><button class="btn btn-secondary btn-sm" onclick="verifyAuditReplay(\'EX-990143: Parity 100% confirmed.\');">Replay</button></td>
+            </tr>
+            <tr>
+              <td><code>EX-990144</code></td>
+              <td><strong>APP-2025-0821</strong></td>
+              <td>v2.4.0</td>
+              <td><span class="badge badge-rejected">REJECTED</span></td>
+              <td>N/A</td>
+              <td>47.80%</td>
+              <td><code class="checksum-pill">88a1...55c2</code></td>
+              <td><span class="badge badge-verified">&check; VERIFIED</span></td>
+              <td><button class="btn btn-secondary btn-sm" onclick="verifyAuditReplay(\'EX-990144: Parity 100% confirmed.\');">Replay</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: DRAFT RULE CONFIGURATION -->
+  <!-- ========================================================================= -->
+  <div id="draft-rule-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="draft-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="draft-modal-title" class="card-title">Configure New Decision Rule Version</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeDraftRuleModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--spacing-4);">
+          Create an immutable draft rule configuration. Drafts can be evaluated in the Rule Simulator Drawer without affecting live production traffic.
+        </p>
+
+        <form id="create-draft-form" onsubmit="event.preventDefault(); saveDraftRule();">
+          <div class="form-group">
+            <label for="draft-version-id" class="form-label">Version Identifier</label>
+            <input type="text" id="draft-version-id" class="form-control" value="v2.5.0-rc2" required>
+          </div>
+
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="draft-dti-ceiling" class="form-label">DTI Auto-Approve Ceiling (%)</label>
+              <input type="number" id="draft-dti-ceiling" class="form-control" value="36.0" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="draft-dti-hard-max" class="form-label">DTI Hard Reject Limit (%)</label>
+              <input type="number" id="draft-dti-hard-max" class="form-control" value="43.0" step="0.1" required>
+            </div>
+          </div>
+
+          <div class="grid-2col" style="gap: var(--spacing-3);">
+            <div class="form-group">
+              <label for="draft-min-credit" class="form-label">Minimum Score for Prime Tier</label>
+              <input type="number" id="draft-min-credit" class="form-control" value="720" required>
+            </div>
+            <div class="form-group">
+              <label for="draft-prime-apr" class="form-label">Base Prime APR (%)</label>
+              <input type="number" id="draft-prime-apr" class="form-control" value="5.85" step="0.05" required>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="margin: var(--spacing-4) -24px -24px -24px;">
+            <button type="button" class="btn btn-secondary" onclick="closeDraftRuleModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Draft Configuration</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: SINGLE-ACTIVE PUBLISH CONFIRMATION -->
+  <!-- ========================================================================= -->
+  <div id="publish-rule-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header" style="background: var(--color-warning-50);">
+        <h3 id="publish-modal-title" class="card-title" style="color: var(--color-warning-800);">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          Promote Rule to Live Production
+        </h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closePublishModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+          You are about to promote <strong id="publish-target-version">v2.5.0-rc1</strong> to the sole <strong>ACTIVE</strong> production rule.
+        </p>
+
+        <div class="alert-banner alert-warning" style="margin: var(--spacing-4) 0; font-size: var(--font-size-xs);">
+          <strong>Atomic Transition Invariant:</strong>
+          Current production rule <code>v2.4.0</code> will be automatically and irreversibly transitioned to <code>RETIRED</code>.
+        </div>
+
+        <div class="form-group">
+          <label for="publish-admin-mfa" class="form-label">Admin TOTP Authorization</label>
+          <input type="text" id="publish-admin-mfa" class="form-control" placeholder="Enter 6-digit MFA code" value="382901" style="font-family: var(--font-family-mono); font-weight: bold; letter-spacing: 0.2em;">
+        </div>
+
+        <div class="modal-footer" style="margin: var(--spacing-4) -24px -24px -24px;">
+          <button type="button" class="btn btn-secondary" onclick="closePublishModal()">Cancel</button>
+          <button type="button" class="btn btn-danger" onclick="executeRulePublish()">Authorize &amp; Promote to Active</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- DRAWER: RULE SIMULATOR -->
+  <!-- ========================================================================= -->
+  <div id="drawer-backdrop" class="drawer-overlay" onclick="toggleSimulatorDrawer(false)"></div>
+  <aside id="rule-simulator-drawer" class="drawer" aria-label="Dry-Run Rule Simulator Drawer" role="complementary">
+    <div class="drawer-header">
+      <div>
+        <h3 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" fill="none" stroke="var(--color-accent-cyan)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Interactive Rule Simulator
+        </h3>
+        <p style="font-size: var(--font-size-xs); color: var(--color-primary-500);">
+ Dry-Run Evaluation without Database Persistence
+ </p>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline" style="color: white; border-color: var(--color-primary-700);" onclick="toggleSimulatorDrawer(false)" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="form-group">
+        <label for="sim-rule-version" class="form-label">Evaluation Rule Target</label>
+        <select id="sim-rule-version" class="form-control form-select">
+          <option value="v2.4.0">v2.4.0 (Current Active Production)</option>
+          <option value="v2.5.0-rc1" selected>v2.5.0-rc1 (Draft Candidate)</option>
+          <option value="v2.3.2">v2.3.2 (Retired Baseline)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sim-income" class="form-label">Simulated Monthly Income ($)</label>
+        <input type="number" id="sim-income" class="form-control" value="7200" oninput="runDryRunSimulation()">
+      </div>
+
+      <div class="form-group">
+        <label for="sim-debt" class="form-label">Simulated Monthly Debt ($)</label>
+        <input type="number" id="sim-debt" class="form-control" value="2100" oninput="runDryRunSimulation()">
+      </div>
+
+      <div class="form-group">
+        <label for="sim-credit" class="form-label">Bureau Credit Score [300-850]</label>
+        <input type="number" id="sim-credit" class="form-control" value="685" min="300" max="850" oninput="runDryRunSimulation()">
+      </div>
+
+      <div class="form-group">
+        <label for="sim-amount" class="form-label">Loan Amount ($)</label>
+        <input type="number" id="sim-amount" class="form-control" value="30000" oninput="runDryRunSimulation()">
+      </div>
+
+      <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--spacing-4); margin-top: var(--spacing-4);">
+        <h4 style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-3);">
+          Dry-Run Simulation Output (Transient Memory)
+        </h4>
+
+        <div id="sim-result-box" style="background: var(--color-surface-muted); border-radius: var(--radius-lg); padding: var(--spacing-4); border: 1px solid var(--color-border-strong);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-2);">
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">DECISION OUTCOME:</span>
+            <span id="sim-badge" class="badge badge-approved">APPROVED</span>
+          </div>
+          <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--color-success-700);" id="sim-apr">
+            7.45% APR
+          </div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-top: var(--spacing-1);">
+            Computed DTI: <strong id="sim-dti">29.17%</strong> (Threshold: &le; 38.0%)
+          </div>
+          <div style="margin-top: var(--spacing-3); font-size: var(--font-size-xs); color: var(--color-text-muted); font-family: var(--font-family-mono);">
+            Checksum: <code id="sim-checksum">sim:e149a029bd...</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-secondary" onclick="toggleSimulatorDrawer(false)">Close Simulator</button>
+      <button type="button" class="btn btn-primary" onclick="runDryRunSimulation()">Re-evaluate Dry Run</button>
+    </div>
+  </aside>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Automatic Loan Approval System (ALAS) Web SPA</strong> &bull; Variant A High-Fidelity Prototype
+        <div style="margin-top: 4px; color: var(--color-primary-500);">
+          Traceability: ARCH-11867 / ARCH-11879 &bull; WCAG 2.1 Level AA Compliant &bull; OIDC PKCE RFC 7636
+        </div>
+      </div>
+      <div style="display: flex; gap: var(--spacing-4); align-items: center;">
+        <a href="#screen-login" style="color: inherit; text-decoration: none;">Login</a>
+        <a href="#screen-applicant-dashboard" style="color: inherit; text-decoration: none;">Dashboard</a>
+        <a href="#screen-application-wizard" style="color: inherit; text-decoration: none;">Wizard</a>
+        <a href="#screen-admin-rules" style="color: inherit; text-decoration: none;">Rules</a>
+        <a href="#screen-admin-audit-logs" style="color: inherit; text-decoration: none;">Audit Logs</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- INLINED INTERACTIVE JAVASCRIPT CONTROLLERS -->
+  <!-- ========================================================================= -->
+  <script>
+    // Live DTI Calculation
+    function calculateLiveDTI() {
+      const income = parseFloat(document.getElementById('app-monthly-income').value) || 1;
+      const debt = parseFloat(document.getElementById('app-monthly-debt').value) || 0;
+      const dti = ((debt / income) * 100).toFixed(2);
+      const display = document.getElementById('live-dti-display');
+      display.textContent = dti + '%';
+
+      if (dti > 43.0) {
+        display.style.color = 'var(--color-danger-600)';
+      } else if (dti > 35.0) {
+        display.style.color = 'var(--color-warning-600)';
+      } else {
+        display.style.color = 'var(--color-brand-blue)';
+      }
+    }
+
+    // Wizard Evaluation Dispatcher
+    function evaluateLoanApplication() {
+      const income = parseFloat(document.getElementById('app-monthly-income').value) || 1;
+      const debt = parseFloat(document.getElementById('app-monthly-debt').value) || 0;
+      const score = parseInt(document.getElementById('app-credit-score').value, 10);
+      const dti = parseFloat(((debt / income) * 100).toFixed(2));
+
+      const card = document.getElementById('decision-result-card');
+      const badge = document.getElementById('decision-badge');
+      const title = document.getElementById('decision-title');
+      const subtitle = document.getElementById('decision-subtitle');
+      const aprDisplay = document.getElementById('result-apr');
+      const dtiDisplay = document.getElementById('result-dti');
+      const checksumDisplay = document.getElementById('decision-checksum');
+      const explanation = document.getElementById('decision-explanation');
+
+      dtiDisplay.textContent = dti + '%';
+
+      // Deterministic Decision Matrix (v2.4 Rules)
+      if (dti > 43.0) {
+        // Hard DTI Rejection
+        card.className = 'decision-card rejected';
+        badge.className = 'badge badge-rejected';
+        badge.textContent = 'AUTOMATED REJECTION';
+        title.textContent = 'Loan Application Declined';
+        subtitle.textContent = 'Evaluated in 320 ms &bull; Deterministic Hard Policy Ceiling Exceeded';
+        aprDisplay.textContent = 'DECLINED';
+        aprDisplay.style.color = 'var(--color-danger-600)';
+        checksumDisplay.textContent = 'sha256:dti_reject_88a1b9';
+        explanation.style.borderColor = 'var(--color-danger-500)';
+        explanation.textContent = '<strong>Policy Violation [RULE-DTI-HARD-MAX]:</strong> Debt-to-Income ratio (' + dti + '%) exceeds statutory maximum threshold of 43.0%. Automated underwriting cannot extend terms.';
+      } else if (dti > 35.0 || (score >= 620 && score < 680)) {
+        // Borderline Manual Review
+        card.className = 'decision-card review';
+        badge.className = 'badge badge-review';
+        badge.textContent = 'FLAGGED FOR MANUAL REVIEW';
+        title.textContent = 'Underwriter Referral Required';
+        subtitle.textContent = 'Evaluated in 410 ms &bull; Borderline Credit / High DTI Tier';
+        aprDisplay.textContent = 'TBD (7.99% - 11.25%)';
+        aprDisplay.style.color = 'var(--color-warning-800)';
+        checksumDisplay.textContent = 'sha256:review_b412e3';
+        explanation.style.borderColor = 'var(--color-warning-500)';
+        explanation.textContent = '<strong>Referral Trigger [RULE-REVIEW-BORDERLINE]:</strong> DTI ratio of ' + dti + '% and credit score of ' + score + ' falls within borderline band. Dispatched to Senior Underwriter queue with 4-hour SLA.';
+      } else if (score < 620) {
+        // Subprime Rejection
+        card.className = 'decision-card rejected';
+        badge.className = 'badge badge-rejected';
+        badge.textContent = 'AUTOMATED REJECTION';
+        title.textContent = 'Credit Score Below Minimum';
+        subtitle.textContent = 'Evaluated in 350 ms &bull; Minimum Bureau Score Invariant';
+        aprDisplay.textContent = 'DECLINED';
+        aprDisplay.style.color = 'var(--color-danger-600)';
+        checksumDisplay.textContent = 'sha256:subprime_reject_31';
+        explanation.style.borderColor = 'var(--color-danger-500)';
+        explanation.textContent = '<strong>Policy Violation [RULE-MIN-CREDIT]:</strong> Bureau score ' + score + ' falls below required cutoff of 620.';
+      } else {
+        // Prime Approval
+        card.className = 'decision-card approved';
+        badge.className = 'badge badge-approved';
+        badge.textContent = 'AUTOMATED APPROVAL';
+        title.textContent = 'Loan Offer Guaranteed';
+        subtitle.textContent = 'Evaluated in 420 ms &bull; Rule Version v2.4-PRODUCTION';
+        aprDisplay.textContent = '6.85%';
+        aprDisplay.style.color = 'var(--color-success-700)';
+        checksumDisplay.textContent = 'sha256:7f4a2109bca1';
+        explanation.style.borderColor = 'var(--color-success-500)';
+        explanation.textContent = '<strong>Rule Path Trace [RULE-NODE-402]:</strong> Credit Score ' + score + ' (&ge; 720) and DTI ' + dti + '% (&le; 35.0%) qualifies applicant for Tier-1 APR schedule. Deterministic checksum generated and signed.';
+      }
+    }
+
+    // Tester State Injector for Explicit Error Messaging
+    function simulateScenario(scenario) {
+      const alert503 = document.getElementById('alert-503-container');
+      alert503.style.display = 'none';
+
+      if (scenario === 'APPROVED') {
+        document.getElementById('app-monthly-income').value = '8500';
+        document.getElementById('app-monthly-debt').value = '1800';
+        document.getElementById('app-credit-score').value = '742';
+        document.getElementById('score-display').textContent = '742';
+        calculateLiveDTI();
+        evaluateLoanApplication();
+      } else if (scenario === 'DTI_REJECT') {
+        document.getElementById('app-monthly-income').value = '5000';
+        document.getElementById('app-monthly-debt').value = '2400';
+        document.getElementById('app-credit-score').value = '710';
+        document.getElementById('score-display').textContent = '710';
+        calculateLiveDTI();
+        evaluateLoanApplication();
+      } else if (scenario === 'BORDERLINE') {
+        document.getElementById('app-monthly-income').value = '6000';
+        document.getElementById('app-monthly-debt').value = '2250';
+        document.getElementById('app-credit-score').value = '660';
+        document.getElementById('score-display').textContent = '660';
+        calculateLiveDTI();
+        evaluateLoanApplication();
+      } else if (scenario === 'HTTP_503') {
+        alert503.style.display = 'flex';
+        alert503.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Simulator Drawer Toggle
+    function toggleSimulatorDrawer(open, version) {
+      const drawer = document.getElementById('rule-simulator-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        if (version) {
+          const select = document.getElementById('sim-rule-version');
+          select.value = version;
+        }
+        drawer.classList.add('active');
+        backdrop.classList.add('active');
+        runDryRunSimulation();
+      } else {
+        drawer.classList.remove('active');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    // Dry Run Simulation in Drawer
+    function runDryRunSimulation() {
+      const income = parseFloat(document.getElementById('sim-income').value) || 1;
+      const debt = parseFloat(document.getElementById('sim-debt').value) || 0;
+      const score = parseInt(document.getElementById('sim-credit').value, 10);
+      const dti = ((debt / income) * 100).toFixed(2);
+
+      document.getElementById('sim-dti').textContent = dti + '%';
+      const badge = document.getElementById('sim-badge');
+      const apr = document.getElementById('sim-apr');
+
+      if (dti > 45.0 || score < 600) {
+        badge.className = 'badge badge-rejected';
+        badge.textContent = 'SIMULATED REJECT';
+        apr.textContent = 'DECLINED';
+        apr.style.color = 'var(--color-danger-600)';
+      } else if (dti > 38.0 || score < 670) {
+        badge.className = 'badge badge-review';
+        badge.textContent = 'SIMULATED REVIEW';
+        apr.textContent = '8.95% APR';
+        apr.style.color = 'var(--color-warning-800)';
+      } else {
+        badge.className = 'badge badge-approved';
+        badge.textContent = 'SIMULATED APPROVAL';
+        apr.textContent = '5.95% APR';
+        apr.style.color = 'var(--color-success-700)';
+      }
+      document.getElementById('sim-checksum').textContent = 'sim:' + Math.random().toString(16).substring(2, 12);
+    }
+
+    // Draft Rule Modal
+    function openDraftRuleModal() {
+      document.getElementById('draft-rule-modal').classList.add('active');
+    }
+    function closeDraftRuleModal() {
+      document.getElementById('draft-rule-modal').classList.remove('active');
+    }
+    function saveDraftRule() {
+      const version = document.getElementById('draft-version-id').value;
+      alert('Draft Rule ' + version + ' saved to local draft catalog! Ready for dry-run simulation in drawer.');
+      closeDraftRuleModal();
+    }
+
+    // Single-Active Publish Confirmation Modal
+    function openPublishConfirmModal(version) {
+      document.getElementById('publish-target-version').textContent = version;
+      document.getElementById('publish-rule-modal').classList.add('active');
+    }
+    function closePublishModal() {
+      document.getElementById('publish-rule-modal').classList.remove('active');
+    }
+    function executeRulePublish() {
+      const mfa = document.getElementById('publish-admin-mfa').value;
+      if (!mfa || mfa.length < 6) {
+        alert('Admin MFA code required to satisfy OIDC PKCE security threshold.');
+        return;
+      }
+      alert('Atomic transition executed:\nv2.5.0-rc1 is now ACTIVE.\nFormer production rule v2.4.0 transitioned to RETIRED.\nLedger updated with publish event checksum.');
+      closePublishModal();
+    }
+
+    // Parity Audit Replay
+    function runBulkParityAudit() {
+      alert('Ledger Cryptographic Audit Check complete:\nChecked 1,428 historical evaluations.\nParity: 100.0% matching.\n0 bit drift detected across all SHA-256 evaluation checksums.');
+    }
+
+    // Initialize DTI on load
+    calculateLiveDTI();
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

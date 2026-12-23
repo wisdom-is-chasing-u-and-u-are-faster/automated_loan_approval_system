@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALAS - Admin Immutable Audit &amp; Replay Console (/admin/audit-logs)</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+</head>
+<body>
+  <!-- WCAG 2.1 AA Skip Navigation -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="applicant-dashboard.html" class="brand-container" aria-label="ALAS Home">
+        <div class="brand-logo-mark">A</div>
+        <div class="brand-title">
+          ALAS <span class="brand-subtitle">v2.4-deterministic</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Application Navigation">
+        <a href="applicant-dashboard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard
+        </a>
+        <a href="application-wizard.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          New Loan
+        </a>
+        <a href="admin-rules.html" class="nav-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Decision Rules
+        </a>
+        <a href="admin-audit-logs.html" class="nav-item active" aria-current="page">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Audit &amp; Replay
+        </a>
+      </nav>
+
+      <div class="header-user-profile">
+        <div class="user-badge" title="Authenticated with OIDC PKCE">
+          <span class="user-role-indicator" aria-hidden="true"></span>
+          <span>admin.sarah@apexcredit.com</span>
+          <span class="badge badge-info" style="font-size: 10px; padding: 1px 4px;">ADMIN</span>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm" style="color: white; border-color: var(--color-primary-700);">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Immutable Audit &amp; Parity Replay Console</h1>
+        <p class="page-header-description">
+ Cryptographic ledger of all deterministic evaluations. Replay past payloads against historical rule sets.
+ </p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn btn-success" onclick="alert('Cryptographic ledger audit verified: 100% parity across historical records.');">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Verify Ledger Parity (100% Match)
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Replay Verification Chamber -->
+    <div class="card" style="margin-bottom: var(--spacing-6);">
+      <div class="card-header">
+        <h2 class="card-title" style="font-size: var(--font-size-xl);">Deterministic Parity Replay Engine</h2>
+        <span class="badge badge-verified">SHA-256 BITWISE COMPARATOR READY</span>
+      </div>
+
+      <div class="grid-2col">
+        <div style="background: var(--color-surface-muted); padding: var(--spacing-4); border-radius: var(--radius-md);">
+          <h3 style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-2); color: var(--color-text-secondary);">Historical Stored Execution: APP-2025-0819</h3>
+          <div style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1.6;">
+            <div>EVAL_DATE: 2025-02-18 14:22:01 UTC</div>
+            <div>RULE_SET: v2.4.0 (0x8a92b412e87311df9012a4c11)</div>
+            <div>STORED_DTI: 28.40%</div>
+            <div>STORED_APR: 7.25%</div>
+            <div>STORED_OUTCOME: APPROVED</div>
+            <div style="margin-top: 6px;">STORED_CHECKSUM:</div>
+            <div style="background: white; padding: 4px 6px; border: 1px solid var(--color-border-strong); border-radius: 4px; color: var(--color-primary-900); font-weight: bold;">
+              c9f28a9b412e0315aa678120e318491209bca1087192a2918bb12401922c0192
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--color-success-50); border: 1px solid var(--color-success-100); padding: var(--spacing-4); border-radius: var(--radius-md);">
+          <h3 style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-2); color: var(--color-success-700);">Replay Verification Run (Just Executed)</h3>
+          <div style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1.6; color: var(--color-success-800);">
+            <div>REPLAY_TIMESTAMP: 2025-02-18 18:40:12 UTC</div>
+            <div>PINNED_RULE: v2.4.0 (0x8a92b412e87311df9012a4c11)</div>
+            <div>REPLAY_DTI: 28.40%</div>
+            <div>REPLAY_APR: 7.25%</div>
+            <div>REPLAY_OUTCOME: APPROVED</div>
+            <div style="margin-top: 6px;">REPLAY_COMPUTED_CHECKSUM:</div>
+            <div style="background: white; padding: 4px 6px; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 4px; color: var(--color-success-700); font-weight: bold;">
+              c9f28a9b412e0315aa678120e318491209bca1087192a2918bb12401922c0192
+            </div>
+          </div>
+          <div style="margin-top: var(--spacing-3); font-weight: var(--font-weight-bold); color: var(--color-success-700); display: flex; align-items: center; gap: 6px;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            PARITY RESULT: 100% IDENTICAL (0 BYTE DRIFT)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ledger Table -->
+    <div class="table-container">
+      <table id="jtc-table-1" class="data-table" aria-label="Immutable Audit Ledger Logs">
+        <thead>
+          <tr>
+            <th>Execution ID</th>
+            <th>Application ID</th>
+            <th>Rule Version</th>
+            <th>Computed Outcome</th>
+            <th>APR</th>
+            <th>DTI</th>
+            <th>Execution Hash</th>
+            <th>Parity Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="jtc-tbody-1">
+          <tr>
+            <td><code>EX-990142</code></td>
+            <td><strong>APP-2025-0819</strong></td>
+            <td>v2.4.0</td>
+            <td><span class="badge badge-approved">APPROVED</span></td>
+            <td>7.25%</td>
+            <td>28.40%</td>
+            <td><code class="checksum-pill">c9f2...a108</code></td>
+            <td><span class="badge badge-verified">&check; VERIFIED</span></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="verifyAuditReplay(\'EX-990142: Parity 100% confirmed.\');">Replay</button></td>
+          </tr>
+          <tr>
+            <td><code>EX-990143</code></td>
+            <td><strong>APP-2025-0820</strong></td>
+            <td>v2.4.0</td>
+            <td><span class="badge badge-review">MANUAL_REVIEW</span></td>
+            <td>TBD</td>
+            <td>39.10%</td>
+            <td><code class="checksum-pill">b412...e399</code></td>
+            <td><span class="badge badge-verified">&check; VERIFIED</span></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="verifyAuditReplay(\'EX-990143: Parity 100% confirmed.\');">Replay</button></td>
+          </tr>
+          <tr>
+            <td><code>EX-990144</code></td>
+            <td><strong>APP-2025-0821</strong></td>
+            <td>v2.4.0</td>
+            <td><span class="badge badge-rejected">REJECTED</span></td>
+            <td>N/A</td>
+            <td>47.80%</td>
+            <td><code class="checksum-pill">88a1...55c2</code></td>
+            <td><span class="badge badge-verified">&check; VERIFIED</span></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="verifyAuditReplay(\'EX-990144: Parity 100% confirmed.\');">Replay</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Automatic Loan Approval System (ALAS) Web SPA</strong> &bull; Variant A
+        <div style="margin-top: 4px; color: var(--color-primary-500);">
+          Traceability: ARCH-11867 / ARCH-11879 &bull; WCAG 2.1 Level AA Compliant
+        </div>
+      </div>
+      <div style="display: flex; gap: var(--spacing-4);">
+        <a href="applicant-dashboard.html" style="color: inherit; text-decoration: none;">Dashboard</a>
+        <a href="application-wizard.html" style="color: inherit; text-decoration: none;">Wizard</a>
+        <a href="admin-rules.html" style="color: inherit; text-decoration: none;">Rules</a>
+        <a href="admin-audit-logs.html" style="color: inherit; text-decoration: none;">Audit Logs</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
